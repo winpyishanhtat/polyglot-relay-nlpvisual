@@ -3,6 +3,10 @@ import { simulate, defaultHold, OLD_FIXED_WAIT } from "./sim-model.js";
 import { arcDiagram } from "./arcs.js";
 import { renderEvidence } from "./charts.js";
 import { h, s, clear } from "./dom.js";
+import { TAGS, tagName, plainReason } from "./plain.js";
+import { mountReplay } from "./replay.js";
+import { mountStory } from "./story.js";
+import { mountQuiz } from "./quiz.js";
 
 const LANG_NAME = { en: "English", id: "Indonesian", ms: "Malay", vi: "Vietnamese", tl: "Filipino", th: "Thai", my: "Burmese", km: "Khmer", lo: "Lao" };
 
@@ -35,13 +39,16 @@ const verdictOf = (cut) => (state.detector === "parse" && example().lang === "en
 const isHold = (cut) => !verdictOf(cut)[0];
 const short = (text, n = 64) => (Array.from(text).length > n ? Array.from(text).slice(0, n - 1).join("") + "…" : text);
 
+/** The cut to show first: a held pause after "the" if there is one (the clearest case), otherwise the first held cut. */
 function firstHeldCut() {
-  const i = example().cuts.findIndex(isHold);
-  return i < 0 ? 0 : i;
+  const cuts = example().cuts;
+  const i = cuts.findIndex((c) => isHold(c) && /\bthe$/i.test(c.first));
+  const j = i >= 0 ? i : cuts.findIndex(isHold);
+  return j < 0 ? 0 : j;
 }
 
 /* ---------- sentence pickers ---------- */
-const pickers = [document.getElementById("pick-cuts"), document.getElementById("pick-methods")];
+const pickers = ["pick-story", "pick-cuts", "pick-methods"].map((id) => document.getElementById(id));
 for (const pick of pickers) {
   for (const ex of gallery) pick.append(h("option", { value: ex.id }, `${LANG_NAME[ex.lang]} · ${short(ex.text)}`));
   pick.addEventListener("change", () => {
@@ -50,6 +57,15 @@ for (const pick of pickers) {
     renderAll();
   });
 }
+
+const storyCutPick = document.getElementById("pick-story-cut");
+function fillStoryCuts() {
+  const ex = example();
+  clear(storyCutPick, ex.cuts.map((c, k) => h("option", { value: String(k) },
+    `after “${c.first.split(" ").slice(-3).join(" ")}”  ${isHold(c) ? "⏸ held" : "✓ sent on"}`)));
+  storyCutPick.value = String(state.cutIndex);
+}
+storyCutPick.addEventListener("change", () => selectCut(Number(storyCutPick.value)));
 
 function verdictChip(done, label) {
   return done
@@ -98,8 +114,10 @@ function selectCut(k, focus = false) {
   state.cutIndex = k;
   document.querySelectorAll("#cut-explorer .gap").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.k) === k)));
   if (focus) document.querySelector(`#cut-explorer .gap[data-k="${k}"]`)?.focus();
+  storyCutPick.value = String(k);
   renderCutDetail();
   renderSim();
+  story.render();
 }
 
 function renderCutDetail() {
@@ -118,6 +136,7 @@ function renderCutDetail() {
       h("div", { class: "row" }, h("b", null, "Word lists"), verdictChip(doneLists), h("span", null, whyLists)),
       ex.lang === "en" && h("div", { class: "row" + (differs ? " diff" : "") }, h("b", null, "Dependency parse"),
         verdictChip(doneParse), h("span", null, whyParse), differs && h("em", { class: "note" }, " (the parse changes the verdict)")),
+      h("div", { class: "row plain" }, h("b", null, "In plain words"), plainReason(final[1])),
       h("div", { class: "row" }, h("b", null, "So the system"),
         final[0] ? "sends slice A to translation straight away."
           : "holds slice A and waits for slice B, then translates them as one clause (see “Hold & merge”).")));
@@ -146,9 +165,17 @@ const closedFor = (lang, tok) => Boolean((lexicon.closedClass[lang] ?? {})[tok.t
 const unavailable = (what) => h("div", { class: "unavailable" }, what);
 const needsParser = (ex, what) => unavailable(`${what} needs a trained parser, and Polyglot Relay has one only for English. For ${LANG_NAME[ex.lang]} the rule layer works with word lists alone, so this view is empty. Pick an English sentence to see it.`);
 
+/** "ADP  preposition · at, in, of" for the tags that occur in these tokens. */
+function tagKey(tokens) {
+  const present = [...new Set(tokens.map((t) => t.pos))].filter((p) => TAGS[p] && p !== "X" && p !== "PUNCT");
+  return h("div", { class: "tagkey" }, h("b", null, "Tag key: "), present.map((p) => h("span", null, h("code", null, p), ` ${TAGS[p].name}`, TAGS[p].eg ? ` (${TAGS[p].eg})` : "")));
+}
+
 function chip(tok, extra = {}) {
   const cls = ["chip", `pos-${POS_CLASS[tok.pos] ?? "x"}`, extra.closed && "closed", extra.stop && "stop", extra.kw && "kw"].filter(Boolean).join(" ");
-  return h("span", { class: cls }, h("b", null, tok.text), extra.sub !== undefined ? h("small", null, extra.sub) : null, extra.after);
+  const info = TAGS[tok.pos];
+  const title = info ? `${tok.pos}: ${info.name}${info.eg ? ` (for example ${info.eg})` : ""}` : null;
+  return h("span", { class: cls, title }, h("b", null, tok.text), extra.sub !== undefined ? h("small", null, extra.sub) : null, extra.after);
 }
 
 const METHODS = [
@@ -180,7 +207,8 @@ const METHODS = [
     use: ["The completeness check looks at the last word. A determiner, preposition, conjunction or auxiliary at the end (“…at the”, “…and”, “…will”) means the clause cannot be finished. Words with a dashed outline are in the closed-class list: a clause cannot end on them."],
     render(ex, a) {
       return [
-        h("div", { class: "chips" }, a.tokens.map((t) => chip(t, { sub: t.pos, closed: closedFor(ex.lang, t) && t.pos !== "PUNCT" }))),
+        h("div", { class: "chips" }, a.tokens.map((t) => chip(t, { sub: t.pos === "PUNCT" ? "" : tagName(t.pos), closed: closedFor(ex.lang, t) && t.pos !== "PUNCT" }))),
+        tagKey(a.tokens),
         h("div", { class: "key" }, [["nouns", "var(--pos-noun)"], ["verbs & auxiliaries", "var(--pos-verb)"], ["function words", "var(--pos-func)"], ["adjectives & adverbs", "var(--pos-mod)"], ["numbers", "var(--pos-num)"], ["other / unknown", "var(--pos-other)"]]
           .map(([n, c]) => h("span", { style: { "--c": c } }, n))),
         a.backend !== "spacy" && h("p", { class: "note warn" }, `No tagger for ${LANG_NAME[ex.lang]}: the rule layer only knows closed-class words, so everything else is X (unknown).`),
@@ -195,6 +223,7 @@ const METHODS = [
         h("label", { class: "note" }, h("input", { type: "checkbox", checked: state.punctArcs,
           onchange: (e) => { state.punctArcs = e.target.checked; renderMethods(); } }), " Show punctuation arcs"),
         h("div", { class: "arcs" }, arcDiagram(a.tokens, { punct: state.punctArcs })),
+        tagKey(a.tokens),
         h("p", { class: "note" }, "Arrows point at the dependent word; the red line marks the root. Recorded output of spaCy en_core_web_sm."),
         h("p", { class: "note" }, present.map((d, i) => [h("code", null, d), ` ${REL[d]}`, i < present.length - 1 ? " · " : ""])),
       ];
@@ -392,7 +421,7 @@ function renderPlay() {
   clear(document.getElementById("play-out"),
     h("div", { class: "verdict-big", id: "play-verdict", "aria-live": "polite" }, verdictChip(a.complete, a.complete ? "Send on" : "Hold"), h("span", null, a.reason)),
     h("div", null, h("b", null, "Tokens "), h("span", { class: "note" }, "(dashed = closed-class word: a clause cannot end on it · struck through = stop word)"),
-      h("div", { class: "chips" }, a.tokens.map((t) => chip(t, { sub: t.pos, closed: closedFor(lang, t) && t.pos !== "PUNCT", stop: t.stop })))),
+      h("div", { class: "chips" }, a.tokens.map((t) => chip(t, { sub: t.pos === "X" || t.pos === "PUNCT" ? "" : tagName(t.pos), closed: closedFor(lang, t) && t.pos !== "PUNCT", stop: t.stop })))),
     words.length > 1 && h("div", null, h("b", null, "If the microphone had cut after each word"), h("div", { class: "prefixes", style: { marginTop: "6px" } }, prefixes)),
     h("div", null, h("b", null, "Key terms: "), kws.length ? kws.join(", ") : "none"));
 }
@@ -420,9 +449,52 @@ function renderAll() {
   renderCutSentence();
   renderMethods();
   renderSim();
+  fillStoryCuts();
+  story.render();
 }
+
+const story = mountStory(document.getElementById("story-root"), {
+  context() {
+    const ex = example();
+    const cut = ex.cuts[state.cutIndex];
+    return { ex, cut, held: isHold(cut), rules, hold: defaultHold(8) };
+  },
+});
 
 state.cutIndex = firstHeldCut();
 buildSimControls();
 renderAll();
 renderPlay();
+mountQuiz(document.getElementById("quiz-root"), gallery);
+const heroEx = gallery.find((g) => g.id === "station");
+// the textbook case: a pause right after "at the", which the system holds
+const heroCut = heroEx.cuts.find((c) => !c.parse[0] && c.first.endsWith(" the"));
+mountReplay(document.getElementById("replay"), { sentence: heroEx.text, pauseAfter: heroCut.after });
+
+/* ---------- 30-second summary: numbers come from the results file, so they cannot drift ---------- */
+{
+  const gains = Object.values(results.mt.targets).map((t) => t.difference.hold_parse_minus_split[0]);
+  const alarms = Object.values(results.completeness).flatMap((r) => Object.values(r.detectors).map((d) => d.falseAlarm));
+  clear(document.getElementById("tl-result"),
+    "On held-out sentences, holding improved translation quality by ", h("b", null, `+${Math.min(...gains).toFixed(1)} to +${Math.max(...gains).toFixed(1)} chrF`),
+    " and wrongly held at most ", h("b", null, `${Math.max(...alarms)}%`), " of finished sentences. A modest gain: the grammar parse added little beyond the word lists.");
+}
+
+/* ---------- reading position: highlight the section in view, and a thin progress bar ---------- */
+{
+  const links = [...document.querySelectorAll("#nav a")];
+  const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      const current = byId.get(e.target.id);
+      links.forEach((a) => a.classList.toggle("current", a === current));
+      const nav = current?.parentElement;
+      if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: current.offsetLeft - 40, behavior: "smooth" });
+    }
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  const bar = document.getElementById("progress");
+  const update = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
+  addEventListener("scroll", update, { passive: true });
+  update();
+}

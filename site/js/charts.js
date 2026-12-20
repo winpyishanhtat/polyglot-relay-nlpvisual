@@ -37,7 +37,7 @@ function detectorBlock(results) {
     h("p", { class: "note" }, "Held-out FLEURS sentences (", results.split, " split, three random cuts each, final punctuation removed). ",
       "“Flagged cuts” is the share of random mid-sentence cuts the detector would hold. “False alarms” is the share of ",
       "complete sentences it would wrongly hold. With the final full stop kept, false alarms were 0.0% in every language."),
-    h("table", { class: "tbl" },
+    h("div", { class: "tablewrap" }, h("table", { class: "tbl" },
       h("caption", { class: "sr-only" }, "Detector results by language"),
       h("thead", null, h("tr", null,
         h("th", { scope: "col" }, "Language"), h("th", { scope: "col", class: "num" }, "Sentences"),
@@ -55,7 +55,7 @@ function detectorBlock(results) {
             parse && cell("lists + parse", parse, "parse"),
             h("small", null, parse ? `lists ${lists.flaggedCuts}% · lists + parse ${parse.flaggedCuts}%` : `${lists.flaggedCuts}%`))),
           h("td", { class: "num" }, parse ? `${lists.falseAlarm} · ${parse.falseAlarm}` : `${lists.falseAlarm}`));
-      }))),
+      })))),
     h("p", { class: "note" }, "English shows two bars: the upper, dimmer one is the word lists alone; the lower, brighter one adds the dependency parse. ",
       "Its false alarms read “lists · lists + parse”."));
 }
@@ -96,7 +96,7 @@ function scoreTable(results) {
   return h("div", { class: "card", style: { marginTop: "20px" } },
     h("h3", null, "The scores behind the charts"),
     h("p", { class: "note" }, `chrF++ against the FLEURS reference, translated by ${results.mt.engine}. “Whole” translates the uncut sentence: the ceiling for any holding strategy.`),
-    h("table", { class: "tbl" },
+    h("div", { class: "tablewrap" }, h("table", { class: "tbl" },
       h("thead", null, h("tr", null, h("th", { scope: "col" }, "Target"), h("th", { scope: "col", class: "num" }, "n"),
         ["Split", "Hold (lists)", "Hold (lists + parse)", "Whole"].map((c) => h("th", { scope: "col", class: "num" }, c)),
         h("th", { scope: "col", class: "num" }, "Held cuts improved / worse"))),
@@ -104,5 +104,5 @@ function scoreTable(results) {
         h("th", { scope: "row" }, LANG[t] ?? t), h("td", { class: "num" }, r.sentences),
         h("td", { class: "num" }, r.chrf.split.toFixed(2)), h("td", { class: "num" }, r.chrf.hold_rules.toFixed(2)),
         h("td", { class: "num" }, r.chrf.hold_parse.toFixed(2)), h("td", { class: "num" }, r.chrf.whole.toFixed(2)),
-        h("td", { class: "num" }, `${r.heldCuts.sentences_improved_percent}% / ${r.heldCuts.sentences_worse_percent}%`))))));
+        h("td", { class: "num" }, `${r.heldCuts.sentences_improved_percent}% / ${r.heldCuts.sentences_worse_percent}%`)))))));
 }

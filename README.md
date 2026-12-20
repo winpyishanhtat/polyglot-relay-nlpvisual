@@ -13,9 +13,13 @@ clause, holds it, and joins it to the next slice. This site lets you see and pok
 
 | Section | What you can do |
 |---|---|
-| **Where it cuts** | Pick a sentence, click any gap between words, see whether the system would hold or send, and why (word lists vs. dependency parse) |
-| **The methods** | Tokenization, morphological analysis (lemmas), POS tagging, dependency parse (arc diagram), stop-word removal, chunking and named-entity recognition, each with what it is *for* in the project |
+| **Hero replay** | An animation of a speaker pausing mid-clause: translating each slice alone (two fragments) next to holding and joining (one clause). Loops by itself, with a pause button |
+| **The story** | Six steps from microphone to caption (hear, transcribe, analyse, hold, merge, translate) for any sentence and pause position you pick, with the real evidence the system used |
+| **Where it cuts** | Click any gap between words; see whether the system would hold or send, why, and the reason in plain words (word lists vs. dependency parse) |
+| **Your turn** | A quiz: eight real cut points, guess hold or send, and see the system's real answer |
+| **The methods** | Tokenization, morphological analysis (lemmas), POS tagging, dependency parse (arc diagram), stop-word removal, chunking and named-entity recognition, each with what it is *for* in the project and a tag key in plain words |
 | **Hold & merge** | A simulator of the live rule: slice timing, transcription time and wait limit, including the bug the first version had |
+| **A real example** | One sentence translated both ways by the running system |
 | **Try it** | Type text in nine languages and watch the verdict change; runs the real rule layer in your browser |
 | **Evidence** | The measured results on held-out FLEURS sentences, with confidence intervals |
 | **Honest limits** | What it does not do and does not prove |
@@ -41,7 +45,7 @@ Node 20 or newer. The tests check that
 
 * the JavaScript rule layer (`site/js/rules.js`) gives **exactly the same answers as the Python code** in
   `linguistics.py` on more than 300 fragments in nine languages (`tests/golden.json`);
-* the hold-and-merge simulator behaves as `web_ui.py` does;
+* the hold-and-merge simulator behaves as `web_ui.py` does, and the replay, quiz and plain-language explanations are consistent with the real verdicts;
 * the exported data is internally consistent (cut points, token offsets, confidence intervals);
 * the page references only files that exist, loads nothing remote and never builds markup from text.
 

@@ -99,3 +99,14 @@ test("no script writes markup with innerHTML or similar", () => {
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(text(`../site/js/${f}`)), f);
   }
 });
+
+test("numbers written into the page text agree with the results file", () => {
+  const html = text("../site/index.html");
+  const gains = Object.values(results.mt.targets).map((t) => t.difference.hold_parse_minus_split[0]);
+  const m = /Between \+(\d+\.\d) and \+(\d+\.\d) chrF/.exec(html);
+  assert.ok(m, "the limits section states the range of gains");
+  assert.equal(m[1], Math.min(...gains).toFixed(1));
+  assert.equal(m[2], Math.max(...gains).toFixed(1));
+  const quarter = Object.values(results.mt.targets).map((t) => t.heldCuts.sentences_worse_percent);
+  assert.ok(Math.min(...quarter) >= 20 && Math.max(...quarter) <= 40, "“a quarter to a third got worse” must still be true");
+});
