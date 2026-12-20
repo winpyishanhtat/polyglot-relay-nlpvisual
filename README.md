@@ -7,6 +7,8 @@ A live microphone is cut at pauses, and people pause in the middle of clauses ("
 Translate each piece on its own and the meaning breaks. Polyglot Relay's `linguistics.py` notices a half-finished
 clause, holds it, and joins it to the next slice. This site lets you see and poke at every step.
 
+**Live site:** <https://winpyishanhtat.github.io/polyglot-relay-nlpvisual/>
+
 ## What is on the page
 
 | Section | What you can do |
