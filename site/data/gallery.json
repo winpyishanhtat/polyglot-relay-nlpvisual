@@ -1,0 +1,4797 @@
+[
+ {
+  "id": "opening",
+  "lang": "en",
+  "text": "Maria Lopez will open the conference in Yangon on Monday morning.",
+  "note": "Names and dates: a person, a city and a day are found as entities.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "Maria",
+     "lemma": "Maria",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "compound",
+     "head": 1,
+     "stop": false,
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "Lopez",
+     "lemma": "Lopez",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "nsubj",
+     "head": 3,
+     "stop": false,
+     "start": 6,
+     "end": 11
+    },
+    {
+     "text": "will",
+     "lemma": "will",
+     "pos": "AUX",
+     "morph": "VerbForm=Fin",
+     "dep": "aux",
+     "head": 3,
+     "stop": true,
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": "open",
+     "lemma": "open",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ROOT",
+     "head": 3,
+     "stop": false,
+     "start": 17,
+     "end": 21
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 5,
+     "stop": true,
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "conference",
+     "lemma": "conference",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "dobj",
+     "head": 3,
+     "stop": false,
+     "start": 26,
+     "end": 36
+    },
+    {
+     "text": "in",
+     "lemma": "in",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 5,
+     "stop": true,
+     "start": 37,
+     "end": 39
+    },
+    {
+     "text": "Yangon",
+     "lemma": "Yangon",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 6,
+     "stop": false,
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "on",
+     "lemma": "on",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 3,
+     "stop": true,
+     "start": 47,
+     "end": 49
+    },
+    {
+     "text": "Monday",
+     "lemma": "Monday",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "compound",
+     "head": 10,
+     "stop": false,
+     "start": 50,
+     "end": 56
+    },
+    {
+     "text": "morning",
+     "lemma": "morning",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 8,
+     "stop": false,
+     "start": 57,
+     "end": 64
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 3,
+     "stop": false,
+     "start": 64,
+     "end": 65
+    }
+   ],
+   "chunks": [
+    {
+     "text": "Maria Lopez",
+     "label": "NP",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "the conference",
+     "label": "NP",
+     "start": 22,
+     "end": 36
+    },
+    {
+     "text": "Yangon",
+     "label": "NP",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "Monday morning",
+     "label": "NP",
+     "start": 50,
+     "end": 64
+    }
+   ],
+   "entities": [
+    {
+     "text": "Maria Lopez",
+     "label": "PERSON",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "Yangon",
+     "label": "GPE",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "Monday",
+     "label": "DATE",
+     "start": 50,
+     "end": 56
+    },
+    {
+     "text": "morning",
+     "label": "TIME",
+     "start": 57,
+     "end": 64
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "maria",
+   "lopez",
+   "open",
+   "conference",
+   "yangon",
+   "monday",
+   "morning"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Maria",
+    "rest": "Lopez will open the conference in Yangon on Monday morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Maria Lopez",
+    "rest": "will open the conference in Yangon on Monday morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Maria Lopez will",
+    "rest": "open the conference in Yangon on Monday morning.",
+    "lists": [
+     false,
+     "ends with the AUX 'will'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'will'"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Maria Lopez will open",
+    "rest": "the conference in Yangon on Monday morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Maria Lopez will open the",
+    "rest": "conference in Yangon on Monday morning.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Maria Lopez will open the conference",
+    "rest": "in Yangon on Monday morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Maria Lopez will open the conference in",
+    "rest": "Yangon on Monday morning.",
+    "lists": [
+     false,
+     "ends with the ADP 'in'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'in'"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Maria Lopez will open the conference in Yangon",
+    "rest": "on Monday morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Maria Lopez will open the conference in Yangon on",
+    "rest": "Monday morning.",
+    "lists": [
+     false,
+     "ends with the ADP 'on'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'on'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "Maria Lopez will open the conference in Yangon on Monday",
+    "rest": "morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "museums",
+  "lang": "en",
+  "text": "The engineers visited two museums and met the mayor of Mandalay.",
+  "note": "Plural nouns and a past-tense verb: lemmas and morphology.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "The",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 1,
+     "stop": true,
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "engineers",
+     "lemma": "engineer",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "nsubj",
+     "head": 2,
+     "stop": false,
+     "start": 4,
+     "end": 13
+    },
+    {
+     "text": "visited",
+     "lemma": "visit",
+     "pos": "VERB",
+     "morph": "Tense=Past|VerbForm=Fin",
+     "dep": "ROOT",
+     "head": 2,
+     "stop": false,
+     "start": 14,
+     "end": 21
+    },
+    {
+     "text": "two",
+     "lemma": "two",
+     "pos": "NUM",
+     "morph": "NumType=Card",
+     "dep": "nummod",
+     "head": 4,
+     "stop": true,
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "museums",
+     "lemma": "museum",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "dobj",
+     "head": 2,
+     "stop": false,
+     "start": 26,
+     "end": 33
+    },
+    {
+     "text": "and",
+     "lemma": "and",
+     "pos": "CCONJ",
+     "morph": "ConjType=Cmp",
+     "dep": "cc",
+     "head": 2,
+     "stop": true,
+     "start": 34,
+     "end": 37
+    },
+    {
+     "text": "met",
+     "lemma": "meet",
+     "pos": "VERB",
+     "morph": "Tense=Past|VerbForm=Fin",
+     "dep": "conj",
+     "head": 2,
+     "stop": false,
+     "start": 38,
+     "end": 41
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 8,
+     "stop": true,
+     "start": 42,
+     "end": 45
+    },
+    {
+     "text": "mayor",
+     "lemma": "mayor",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "dobj",
+     "head": 6,
+     "stop": false,
+     "start": 46,
+     "end": 51
+    },
+    {
+     "text": "of",
+     "lemma": "of",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 8,
+     "stop": true,
+     "start": 52,
+     "end": 54
+    },
+    {
+     "text": "Mandalay",
+     "lemma": "Mandalay",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 9,
+     "stop": false,
+     "start": 55,
+     "end": 63
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 2,
+     "stop": false,
+     "start": 63,
+     "end": 64
+    }
+   ],
+   "chunks": [
+    {
+     "text": "The engineers",
+     "label": "NP",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "text": "two museums",
+     "label": "NP",
+     "start": 22,
+     "end": 33
+    },
+    {
+     "text": "the mayor",
+     "label": "NP",
+     "start": 42,
+     "end": 51
+    },
+    {
+     "text": "Mandalay",
+     "label": "NP",
+     "start": 55,
+     "end": 63
+    }
+   ],
+   "entities": [
+    {
+     "text": "two",
+     "label": "CARDINAL",
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "Mandalay",
+     "label": "FAC",
+     "start": 55,
+     "end": 63
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "engineer",
+   "visit",
+   "museum",
+   "meet",
+   "mayor",
+   "mandalay"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "The",
+    "rest": "engineers visited two museums and met the mayor of Mandalay.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "The engineers",
+    "rest": "visited two museums and met the mayor of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "The engineers visited",
+    "rest": "two museums and met the mayor of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "The engineers visited two",
+    "rest": "museums and met the mayor of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "The engineers visited two museums",
+    "rest": "and met the mayor of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "The engineers visited two museums and",
+    "rest": "met the mayor of Mandalay.",
+    "lists": [
+     false,
+     "ends with the CCONJ 'and'"
+    ],
+    "parse": [
+     false,
+     "ends with the CCONJ 'and'"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "The engineers visited two museums and met",
+    "rest": "the mayor of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "The engineers visited two museums and met the",
+    "rest": "mayor of Mandalay.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "The engineers visited two museums and met the mayor",
+    "rest": "of Mandalay.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "The engineers visited two museums and met the mayor of",
+    "rest": "Mandalay.",
+    "lists": [
+     false,
+     "ends with the ADP 'of'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'of'"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "chairs",
+  "lang": "en",
+  "text": "We don't have enough chairs, so please bring your own.",
+  "note": "Contractions: the parser splits \"don't\" into \"do\" + \"n't\"; the rule layer keeps it as one word.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "We",
+     "lemma": "we",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs",
+     "dep": "nsubj",
+     "head": 3,
+     "stop": true,
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "do",
+     "lemma": "do",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin",
+     "dep": "aux",
+     "head": 3,
+     "stop": true,
+     "start": 3,
+     "end": 5
+    },
+    {
+     "text": "n't",
+     "lemma": "not",
+     "pos": "PART",
+     "morph": "Polarity=Neg",
+     "dep": "neg",
+     "head": 3,
+     "stop": true,
+     "start": 5,
+     "end": 8
+    },
+    {
+     "text": "have",
+     "lemma": "have",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ccomp",
+     "head": 9,
+     "stop": true,
+     "start": 9,
+     "end": 13
+    },
+    {
+     "text": "enough",
+     "lemma": "enough",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 5,
+     "stop": true,
+     "start": 14,
+     "end": 20
+    },
+    {
+     "text": "chairs",
+     "lemma": "chair",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "dobj",
+     "head": 3,
+     "stop": false,
+     "start": 21,
+     "end": 27
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "morph": "PunctType=Comm",
+     "dep": "punct",
+     "head": 9,
+     "stop": false,
+     "start": 27,
+     "end": 28
+    },
+    {
+     "text": "so",
+     "lemma": "so",
+     "pos": "ADV",
+     "morph": "",
+     "dep": "advmod",
+     "head": 9,
+     "stop": true,
+     "start": 29,
+     "end": 31
+    },
+    {
+     "text": "please",
+     "lemma": "please",
+     "pos": "INTJ",
+     "morph": "",
+     "dep": "intj",
+     "head": 9,
+     "stop": true,
+     "start": 32,
+     "end": 38
+    },
+    {
+     "text": "bring",
+     "lemma": "bring",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ROOT",
+     "head": 9,
+     "stop": false,
+     "start": 39,
+     "end": 44
+    },
+    {
+     "text": "your",
+     "lemma": "your",
+     "pos": "PRON",
+     "morph": "Person=2|Poss=Yes|PronType=Prs",
+     "dep": "poss",
+     "head": 11,
+     "stop": true,
+     "start": 45,
+     "end": 49
+    },
+    {
+     "text": "own",
+     "lemma": "own",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "dobj",
+     "head": 9,
+     "stop": true,
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 9,
+     "stop": false,
+     "start": 53,
+     "end": 54
+    }
+   ],
+   "chunks": [
+    {
+     "text": "We",
+     "label": "NP",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "enough chairs",
+     "label": "NP",
+     "start": 14,
+     "end": 27
+    }
+   ],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "chair",
+   "bring"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "We",
+    "rest": "don't have enough chairs, so please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "We don't",
+    "rest": "have enough chairs, so please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "We don't have",
+    "rest": "enough chairs, so please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "We don't have enough",
+    "rest": "chairs, so please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "We don't have enough chairs,",
+    "rest": "so please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "We don't have enough chairs, so",
+    "rest": "please bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "We don't have enough chairs, so please",
+    "rest": "bring your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "We don't have enough chairs, so please bring",
+    "rest": "your own.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "We don't have enough chairs, so please bring your",
+    "rest": "own.",
+    "lists": [
+     false,
+     "ends with the DET 'your'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'your'"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "train",
+  "lang": "en",
+  "text": "If you want to catch the early train, you should leave before sunrise.",
+  "note": "A subordinate clause: cut after \"train\" and the speaker has said only the \"if\" half.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "If",
+     "lemma": "if",
+     "pos": "SCONJ",
+     "morph": "",
+     "dep": "mark",
+     "head": 2,
+     "stop": true,
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "you",
+     "lemma": "you",
+     "pos": "PRON",
+     "morph": "Case=Nom|Person=2|PronType=Prs",
+     "dep": "nsubj",
+     "head": 2,
+     "stop": true,
+     "start": 3,
+     "end": 6
+    },
+    {
+     "text": "want",
+     "lemma": "want",
+     "pos": "VERB",
+     "morph": "Tense=Pres|VerbForm=Fin",
+     "dep": "advcl",
+     "head": 11,
+     "stop": false,
+     "start": 7,
+     "end": 11
+    },
+    {
+     "text": "to",
+     "lemma": "to",
+     "pos": "PART",
+     "morph": "",
+     "dep": "aux",
+     "head": 4,
+     "stop": true,
+     "start": 12,
+     "end": 14
+    },
+    {
+     "text": "catch",
+     "lemma": "catch",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "xcomp",
+     "head": 2,
+     "stop": false,
+     "start": 15,
+     "end": 20
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 7,
+     "stop": true,
+     "start": 21,
+     "end": 24
+    },
+    {
+     "text": "early",
+     "lemma": "early",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 7,
+     "stop": false,
+     "start": 25,
+     "end": 30
+    },
+    {
+     "text": "train",
+     "lemma": "train",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "dobj",
+     "head": 4,
+     "stop": false,
+     "start": 31,
+     "end": 36
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "morph": "PunctType=Comm",
+     "dep": "punct",
+     "head": 11,
+     "stop": false,
+     "start": 36,
+     "end": 37
+    },
+    {
+     "text": "you",
+     "lemma": "you",
+     "pos": "PRON",
+     "morph": "Case=Nom|Person=2|PronType=Prs",
+     "dep": "nsubj",
+     "head": 11,
+     "stop": true,
+     "start": 38,
+     "end": 41
+    },
+    {
+     "text": "should",
+     "lemma": "should",
+     "pos": "AUX",
+     "morph": "VerbForm=Fin",
+     "dep": "aux",
+     "head": 11,
+     "stop": true,
+     "start": 42,
+     "end": 48
+    },
+    {
+     "text": "leave",
+     "lemma": "leave",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ROOT",
+     "head": 11,
+     "stop": false,
+     "start": 49,
+     "end": 54
+    },
+    {
+     "text": "before",
+     "lemma": "before",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 11,
+     "stop": true,
+     "start": 55,
+     "end": 61
+    },
+    {
+     "text": "sunrise",
+     "lemma": "sunrise",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 12,
+     "stop": false,
+     "start": 62,
+     "end": 69
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 11,
+     "stop": false,
+     "start": 69,
+     "end": 70
+    }
+   ],
+   "chunks": [
+    {
+     "text": "you",
+     "label": "NP",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "text": "the early train",
+     "label": "NP",
+     "start": 21,
+     "end": 36
+    },
+    {
+     "text": "you",
+     "label": "NP",
+     "start": 38,
+     "end": 41
+    },
+    {
+     "text": "sunrise",
+     "label": "NP",
+     "start": 62,
+     "end": 69
+    }
+   ],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "want",
+   "catch",
+   "early",
+   "train",
+   "leave",
+   "sunrise"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "If",
+    "rest": "you want to catch the early train, you should leave before sunrise.",
+    "lists": [
+     false,
+     "ends with the SCONJ 'if'"
+    ],
+    "parse": [
+     false,
+     "ends with the SCONJ 'if'"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "If you",
+    "rest": "want to catch the early train, you should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "If you want",
+    "rest": "to catch the early train, you should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "If you want to",
+    "rest": "catch the early train, you should leave before sunrise.",
+    "lists": [
+     false,
+     "ends with the ADP 'to'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'to'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "If you want to catch",
+    "rest": "the early train, you should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "If you want to catch the",
+    "rest": "early train, you should leave before sunrise.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "If you want to catch the early",
+    "rest": "train, you should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "If you want to catch the early train,",
+    "rest": "you should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "If you want to catch the early train, you",
+    "rest": "should leave before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "If you want to catch the early train, you should",
+    "rest": "leave before sunrise.",
+    "lists": [
+     false,
+     "ends with the AUX 'should'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'should'"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "If you want to catch the early train, you should leave",
+    "rest": "before sunrise.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 12,
+    "first": "If you want to catch the early train, you should leave before",
+    "rest": "sunrise.",
+    "lists": [
+     false,
+     "ends with the ADP 'before'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'before'"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "relative",
+  "lang": "en",
+  "text": "The report that the committee published last week was criticised by several researchers.",
+  "note": "A relative clause nested inside the subject.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "The",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 1,
+     "stop": true,
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "report",
+     "lemma": "report",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "nsubjpass",
+     "head": 9,
+     "stop": false,
+     "start": 4,
+     "end": 10
+    },
+    {
+     "text": "that",
+     "lemma": "that",
+     "pos": "SCONJ",
+     "morph": "",
+     "dep": "dobj",
+     "head": 5,
+     "stop": true,
+     "start": 11,
+     "end": 15
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 4,
+     "stop": true,
+     "start": 16,
+     "end": 19
+    },
+    {
+     "text": "committee",
+     "lemma": "committee",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "nsubj",
+     "head": 5,
+     "stop": false,
+     "start": 20,
+     "end": 29
+    },
+    {
+     "text": "published",
+     "lemma": "publish",
+     "pos": "VERB",
+     "morph": "Tense=Past|VerbForm=Fin",
+     "dep": "acl",
+     "head": 1,
+     "stop": false,
+     "start": 30,
+     "end": 39
+    },
+    {
+     "text": "last",
+     "lemma": "last",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 7,
+     "stop": true,
+     "start": 40,
+     "end": 44
+    },
+    {
+     "text": "week",
+     "lemma": "week",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "npadvmod",
+     "head": 5,
+     "stop": false,
+     "start": 45,
+     "end": 49
+    },
+    {
+     "text": "was",
+     "lemma": "be",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",
+     "dep": "auxpass",
+     "head": 9,
+     "stop": true,
+     "start": 50,
+     "end": 53
+    },
+    {
+     "text": "criticised",
+     "lemma": "criticise",
+     "pos": "VERB",
+     "morph": "Aspect=Perf|Tense=Past|VerbForm=Part",
+     "dep": "ROOT",
+     "head": 9,
+     "stop": false,
+     "start": 54,
+     "end": 64
+    },
+    {
+     "text": "by",
+     "lemma": "by",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "agent",
+     "head": 9,
+     "stop": true,
+     "start": 65,
+     "end": 67
+    },
+    {
+     "text": "several",
+     "lemma": "several",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 12,
+     "stop": true,
+     "start": 68,
+     "end": 75
+    },
+    {
+     "text": "researchers",
+     "lemma": "researcher",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "pobj",
+     "head": 10,
+     "stop": false,
+     "start": 76,
+     "end": 87
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 9,
+     "stop": false,
+     "start": 87,
+     "end": 88
+    }
+   ],
+   "chunks": [
+    {
+     "text": "The report",
+     "label": "NP",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "the committee",
+     "label": "NP",
+     "start": 16,
+     "end": 29
+    },
+    {
+     "text": "several researchers",
+     "label": "NP",
+     "start": 68,
+     "end": 87
+    }
+   ],
+   "entities": [
+    {
+     "text": "last week",
+     "label": "DATE",
+     "start": 40,
+     "end": 49
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "report",
+   "committee",
+   "publish",
+   "week",
+   "criticise",
+   "researcher"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "The",
+    "rest": "report that the committee published last week was criticised by several researchers.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "The report",
+    "rest": "that the committee published last week was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "The report that",
+    "rest": "the committee published last week was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "The report that the",
+    "rest": "committee published last week was criticised by several researchers.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "The report that the committee",
+    "rest": "published last week was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "The report that the committee published",
+    "rest": "last week was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "The report that the committee published last",
+    "rest": "week was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "The report that the committee published last week",
+    "rest": "was criticised by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "The report that the committee published last week was",
+    "rest": "criticised by several researchers.",
+    "lists": [
+     false,
+     "ends with the AUX 'was'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'was'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "The report that the committee published last week was criticised",
+    "rest": "by several researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "The report that the committee published last week was criticised by",
+    "rest": "several researchers.",
+    "lists": [
+     false,
+     "ends with the ADP 'by'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'by'"
+    ]
+   },
+   {
+    "after": 12,
+    "first": "The report that the committee published last week was criticised by several",
+    "rest": "researchers.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "seconds",
+  "lang": "en",
+  "text": "She told us that the translated captions appear within two seconds.",
+  "note": "A clause that is the object of \"told\".",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "She",
+     "lemma": "she",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
+     "dep": "nsubj",
+     "head": 1,
+     "stop": true,
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "told",
+     "lemma": "tell",
+     "pos": "VERB",
+     "morph": "Tense=Past|VerbForm=Fin",
+     "dep": "ROOT",
+     "head": 1,
+     "stop": false,
+     "start": 4,
+     "end": 8
+    },
+    {
+     "text": "us",
+     "lemma": "we",
+     "pos": "PRON",
+     "morph": "Case=Acc|Number=Plur|Person=1|PronType=Prs",
+     "dep": "dobj",
+     "head": 1,
+     "stop": true,
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "that",
+     "lemma": "that",
+     "pos": "SCONJ",
+     "morph": "",
+     "dep": "mark",
+     "head": 7,
+     "stop": true,
+     "start": 12,
+     "end": 16
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 6,
+     "stop": true,
+     "start": 17,
+     "end": 20
+    },
+    {
+     "text": "translated",
+     "lemma": "translate",
+     "pos": "VERB",
+     "morph": "Aspect=Perf|Tense=Past|VerbForm=Part",
+     "dep": "amod",
+     "head": 6,
+     "stop": false,
+     "start": 21,
+     "end": 31
+    },
+    {
+     "text": "captions",
+     "lemma": "caption",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "nsubj",
+     "head": 7,
+     "stop": false,
+     "start": 32,
+     "end": 40
+    },
+    {
+     "text": "appear",
+     "lemma": "appear",
+     "pos": "VERB",
+     "morph": "Tense=Pres|VerbForm=Fin",
+     "dep": "ccomp",
+     "head": 1,
+     "stop": false,
+     "start": 41,
+     "end": 47
+    },
+    {
+     "text": "within",
+     "lemma": "within",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 7,
+     "stop": true,
+     "start": 48,
+     "end": 54
+    },
+    {
+     "text": "two",
+     "lemma": "two",
+     "pos": "NUM",
+     "morph": "NumType=Card",
+     "dep": "nummod",
+     "head": 10,
+     "stop": true,
+     "start": 55,
+     "end": 58
+    },
+    {
+     "text": "seconds",
+     "lemma": "second",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "pobj",
+     "head": 8,
+     "stop": false,
+     "start": 59,
+     "end": 66
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 1,
+     "stop": false,
+     "start": 66,
+     "end": 67
+    }
+   ],
+   "chunks": [
+    {
+     "text": "She",
+     "label": "NP",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "text": "us",
+     "label": "NP",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "text": "the translated captions",
+     "label": "NP",
+     "start": 17,
+     "end": 40
+    },
+    {
+     "text": "two seconds",
+     "label": "NP",
+     "start": 55,
+     "end": 66
+    }
+   ],
+   "entities": [
+    {
+     "text": "two seconds",
+     "label": "TIME",
+     "start": 55,
+     "end": 66
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "tell",
+   "translate",
+   "caption",
+   "appear",
+   "second"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "She",
+    "rest": "told us that the translated captions appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "She told",
+    "rest": "us that the translated captions appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "She told us",
+    "rest": "that the translated captions appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "She told us that",
+    "rest": "the translated captions appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "She told us that the",
+    "rest": "translated captions appear within two seconds.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "She told us that the translated",
+    "rest": "captions appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "She told us that the translated captions",
+    "rest": "appear within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "She told us that the translated captions appear",
+    "rest": "within two seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "She told us that the translated captions appear within",
+    "rest": "two seconds.",
+    "lists": [
+     false,
+     "ends with the ADP 'within'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'within'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "She told us that the translated captions appear within two",
+    "rest": "seconds.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "thanks",
+  "lang": "en",
+  "text": "Thank you all for coming to the University of Information Technology today.",
+  "note": "A long organisation name is one entity, and a noun phrase.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "Thank",
+     "lemma": "thank",
+     "pos": "VERB",
+     "morph": "Tense=Pres|VerbForm=Fin",
+     "dep": "ROOT",
+     "head": 0,
+     "stop": false,
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "you",
+     "lemma": "you",
+     "pos": "PRON",
+     "morph": "Case=Acc|Person=2|PronType=Prs",
+     "dep": "dobj",
+     "head": 0,
+     "stop": true,
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "all",
+     "lemma": "all",
+     "pos": "PRON",
+     "morph": "",
+     "dep": "appos",
+     "head": 1,
+     "stop": true,
+     "start": 10,
+     "end": 13
+    },
+    {
+     "text": "for",
+     "lemma": "for",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 0,
+     "stop": true,
+     "start": 14,
+     "end": 17
+    },
+    {
+     "text": "coming",
+     "lemma": "come",
+     "pos": "VERB",
+     "morph": "Aspect=Prog|Tense=Pres|VerbForm=Part",
+     "dep": "pcomp",
+     "head": 3,
+     "stop": false,
+     "start": 18,
+     "end": 24
+    },
+    {
+     "text": "to",
+     "lemma": "to",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 4,
+     "stop": true,
+     "start": 25,
+     "end": 27
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 10,
+     "stop": true,
+     "start": 28,
+     "end": 31
+    },
+    {
+     "text": "University",
+     "lemma": "University",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "nmod",
+     "head": 10,
+     "stop": false,
+     "start": 32,
+     "end": 42
+    },
+    {
+     "text": "of",
+     "lemma": "of",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 7,
+     "stop": true,
+     "start": 43,
+     "end": 45
+    },
+    {
+     "text": "Information",
+     "lemma": "Information",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 8,
+     "stop": false,
+     "start": 46,
+     "end": 57
+    },
+    {
+     "text": "Technology",
+     "lemma": "Technology",
+     "pos": "PROPN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 5,
+     "stop": false,
+     "start": 58,
+     "end": 68
+    },
+    {
+     "text": "today",
+     "lemma": "today",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "npadvmod",
+     "head": 4,
+     "stop": false,
+     "start": 69,
+     "end": 74
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 0,
+     "stop": false,
+     "start": 74,
+     "end": 75
+    }
+   ],
+   "chunks": [
+    {
+     "text": "you",
+     "label": "NP",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "all",
+     "label": "NP",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "text": "Information",
+     "label": "NP",
+     "start": 46,
+     "end": 57
+    }
+   ],
+   "entities": [
+    {
+     "text": "the University of Information Technology",
+     "label": "ORG",
+     "start": 28,
+     "end": 68
+    },
+    {
+     "text": "today",
+     "label": "DATE",
+     "start": 69,
+     "end": 74
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "thank",
+   "come",
+   "university",
+   "information",
+   "technology",
+   "today"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Thank",
+    "rest": "you all for coming to the University of Information Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Thank you",
+    "rest": "all for coming to the University of Information Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Thank you all",
+    "rest": "for coming to the University of Information Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Thank you all for",
+    "rest": "coming to the University of Information Technology today.",
+    "lists": [
+     false,
+     "ends with the ADP 'for'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'for'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Thank you all for coming",
+    "rest": "to the University of Information Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Thank you all for coming to",
+    "rest": "the University of Information Technology today.",
+    "lists": [
+     false,
+     "ends with the ADP 'to'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'to'"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Thank you all for coming to the",
+    "rest": "University of Information Technology today.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Thank you all for coming to the University",
+    "rest": "of Information Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Thank you all for coming to the University of",
+    "rest": "Information Technology today.",
+    "lists": [
+     false,
+     "ends with the ADP 'of'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'of'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "Thank you all for coming to the University of Information",
+    "rest": "Technology today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "Thank you all for coming to the University of Information Technology",
+    "rest": "today.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "station",
+  "lang": "en",
+  "text": "We will meet at the old station near the market tomorrow morning.",
+  "note": "The cut after \"at\" or \"the\" is the textbook mid-clause pause.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "We",
+     "lemma": "we",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs",
+     "dep": "nsubj",
+     "head": 2,
+     "stop": true,
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "will",
+     "lemma": "will",
+     "pos": "AUX",
+     "morph": "VerbForm=Fin",
+     "dep": "aux",
+     "head": 2,
+     "stop": true,
+     "start": 3,
+     "end": 7
+    },
+    {
+     "text": "meet",
+     "lemma": "meet",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ROOT",
+     "head": 2,
+     "stop": false,
+     "start": 8,
+     "end": 12
+    },
+    {
+     "text": "at",
+     "lemma": "at",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 2,
+     "stop": true,
+     "start": 13,
+     "end": 15
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 6,
+     "stop": true,
+     "start": 16,
+     "end": 19
+    },
+    {
+     "text": "old",
+     "lemma": "old",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 6,
+     "stop": false,
+     "start": 20,
+     "end": 23
+    },
+    {
+     "text": "station",
+     "lemma": "station",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 3,
+     "stop": false,
+     "start": 24,
+     "end": 31
+    },
+    {
+     "text": "near",
+     "lemma": "near",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 6,
+     "stop": true,
+     "start": 32,
+     "end": 36
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 9,
+     "stop": true,
+     "start": 37,
+     "end": 40
+    },
+    {
+     "text": "market",
+     "lemma": "market",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 7,
+     "stop": false,
+     "start": 41,
+     "end": 47
+    },
+    {
+     "text": "tomorrow",
+     "lemma": "tomorrow",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "compound",
+     "head": 11,
+     "stop": false,
+     "start": 48,
+     "end": 56
+    },
+    {
+     "text": "morning",
+     "lemma": "morning",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "npadvmod",
+     "head": 2,
+     "stop": false,
+     "start": 57,
+     "end": 64
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 2,
+     "stop": false,
+     "start": 64,
+     "end": 65
+    }
+   ],
+   "chunks": [
+    {
+     "text": "We",
+     "label": "NP",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "the old station",
+     "label": "NP",
+     "start": 16,
+     "end": 31
+    },
+    {
+     "text": "the market",
+     "label": "NP",
+     "start": 37,
+     "end": 47
+    }
+   ],
+   "entities": [
+    {
+     "text": "tomorrow morning",
+     "label": "TIME",
+     "start": 48,
+     "end": 64
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "meet",
+   "old",
+   "station",
+   "market",
+   "tomorrow",
+   "morning"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "We",
+    "rest": "will meet at the old station near the market tomorrow morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "We will",
+    "rest": "meet at the old station near the market tomorrow morning.",
+    "lists": [
+     false,
+     "ends with the AUX 'will'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'will'"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "We will meet",
+    "rest": "at the old station near the market tomorrow morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "We will meet at",
+    "rest": "the old station near the market tomorrow morning.",
+    "lists": [
+     false,
+     "ends with the ADP 'at'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'at'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "We will meet at the",
+    "rest": "old station near the market tomorrow morning.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "We will meet at the old",
+    "rest": "station near the market tomorrow morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "We will meet at the old station",
+    "rest": "near the market tomorrow morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "We will meet at the old station near",
+    "rest": "the market tomorrow morning.",
+    "lists": [
+     false,
+     "ends with the ADP 'near'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'near'"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "We will meet at the old station near the",
+    "rest": "market tomorrow morning.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "We will meet at the old station near the market",
+    "rest": "tomorrow morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "We will meet at the old station near the market tomorrow",
+    "rest": "morning.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "fleurs",
+  "lang": "en",
+  "text": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 years.",
+  "note": "FLEURS (CC-BY-4.0). The sentence from the live test of the system.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "However",
+     "lemma": "however",
+     "pos": "ADV",
+     "morph": "",
+     "dep": "advmod",
+     "head": 14,
+     "stop": true,
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "morph": "PunctType=Comm",
+     "dep": "punct",
+     "head": 14,
+     "stop": false,
+     "start": 7,
+     "end": 8
+    },
+    {
+     "text": "due",
+     "lemma": "due",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 14,
+     "stop": true,
+     "start": 9,
+     "end": 12
+    },
+    {
+     "text": "to",
+     "lemma": "to",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "pcomp",
+     "head": 2,
+     "stop": true,
+     "start": 13,
+     "end": 15
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 7,
+     "stop": true,
+     "start": 16,
+     "end": 19
+    },
+    {
+     "text": "slow",
+     "lemma": "slow",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 7,
+     "stop": false,
+     "start": 20,
+     "end": 24
+    },
+    {
+     "text": "communication",
+     "lemma": "communication",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "compound",
+     "head": 7,
+     "stop": false,
+     "start": 25,
+     "end": 38
+    },
+    {
+     "text": "channels",
+     "lemma": "channel",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "pobj",
+     "head": 2,
+     "stop": false,
+     "start": 39,
+     "end": 47
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "morph": "PunctType=Comm",
+     "dep": "punct",
+     "head": 14,
+     "stop": false,
+     "start": 47,
+     "end": 48
+    },
+    {
+     "text": "styles",
+     "lemma": "style",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "nsubj",
+     "head": 14,
+     "stop": false,
+     "start": 49,
+     "end": 55
+    },
+    {
+     "text": "in",
+     "lemma": "in",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 9,
+     "stop": true,
+     "start": 56,
+     "end": 58
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 12,
+     "stop": true,
+     "start": 59,
+     "end": 62
+    },
+    {
+     "text": "west",
+     "lemma": "west",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "pobj",
+     "head": 10,
+     "stop": false,
+     "start": 63,
+     "end": 67
+    },
+    {
+     "text": "could",
+     "lemma": "could",
+     "pos": "AUX",
+     "morph": "VerbForm=Fin",
+     "dep": "aux",
+     "head": 14,
+     "stop": true,
+     "start": 68,
+     "end": 73
+    },
+    {
+     "text": "lag",
+     "lemma": "lag",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "ROOT",
+     "head": 14,
+     "stop": false,
+     "start": 74,
+     "end": 77
+    },
+    {
+     "text": "behind",
+     "lemma": "behind",
+     "pos": "ADV",
+     "morph": "",
+     "dep": "advmod",
+     "head": 14,
+     "stop": true,
+     "start": 78,
+     "end": 84
+    },
+    {
+     "text": "by",
+     "lemma": "by",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "prep",
+     "head": 14,
+     "stop": true,
+     "start": 85,
+     "end": 87
+    },
+    {
+     "text": "25",
+     "lemma": "25",
+     "pos": "NUM",
+     "morph": "NumType=Card",
+     "dep": "quantmod",
+     "head": 19,
+     "stop": false,
+     "start": 88,
+     "end": 90
+    },
+    {
+     "text": "to",
+     "lemma": "to",
+     "pos": "PART",
+     "morph": "",
+     "dep": "quantmod",
+     "head": 19,
+     "stop": true,
+     "start": 91,
+     "end": 93
+    },
+    {
+     "text": "30",
+     "lemma": "30",
+     "pos": "NUM",
+     "morph": "NumType=Card",
+     "dep": "nummod",
+     "head": 20,
+     "stop": false,
+     "start": 94,
+     "end": 96
+    },
+    {
+     "text": "years",
+     "lemma": "year",
+     "pos": "NOUN",
+     "morph": "Number=Plur",
+     "dep": "pobj",
+     "head": 16,
+     "stop": false,
+     "start": 97,
+     "end": 102
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 14,
+     "stop": false,
+     "start": 102,
+     "end": 103
+    }
+   ],
+   "chunks": [
+    {
+     "text": "the slow communication channels",
+     "label": "NP",
+     "start": 16,
+     "end": 47
+    },
+    {
+     "text": "styles",
+     "label": "NP",
+     "start": 49,
+     "end": 55
+    },
+    {
+     "text": "the west",
+     "label": "NP",
+     "start": 59,
+     "end": 67
+    },
+    {
+     "text": "25 to 30 years",
+     "label": "NP",
+     "start": 88,
+     "end": 102
+    }
+   ],
+   "entities": [
+    {
+     "text": "25 to 30 years",
+     "label": "DATE",
+     "start": 88,
+     "end": 102
+    }
+   ],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "slow",
+   "communication",
+   "channel",
+   "style",
+   "west",
+   "lag",
+   "year"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "However,",
+    "rest": "due to the slow communication channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the ADV 'however'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADV 'however'"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "However, due",
+    "rest": "to the slow communication channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "However, due to",
+    "rest": "the slow communication channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the ADP 'to'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'to'"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "However, due to the",
+    "rest": "slow communication channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "However, due to the slow",
+    "rest": "communication channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "However, due to the slow communication",
+    "rest": "channels, styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "no verb yet"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "However, due to the slow communication channels,",
+    "rest": "styles in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "no verb yet"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "However, due to the slow communication channels, styles",
+    "rest": "in the west could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "no verb yet"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "However, due to the slow communication channels, styles in",
+    "rest": "the west could lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the ADP 'in'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'in'"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "However, due to the slow communication channels, styles in the",
+    "rest": "west could lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "However, due to the slow communication channels, styles in the west",
+    "rest": "could lag behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     false,
+     "no verb yet"
+    ]
+   },
+   {
+    "after": 12,
+    "first": "However, due to the slow communication channels, styles in the west could",
+    "rest": "lag behind by 25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the AUX 'could'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'could'"
+    ]
+   },
+   {
+    "after": 13,
+    "first": "However, due to the slow communication channels, styles in the west could lag",
+    "rest": "behind by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 14,
+    "first": "However, due to the slow communication channels, styles in the west could lag behind",
+    "rest": "by 25 to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 15,
+    "first": "However, due to the slow communication channels, styles in the west could lag behind by",
+    "rest": "25 to 30 years.",
+    "lists": [
+     false,
+     "ends with the ADP 'by'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'by'"
+    ]
+   },
+   {
+    "after": 16,
+    "first": "However, due to the slow communication channels, styles in the west could lag behind by 25",
+    "rest": "to 30 years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 17,
+    "first": "However, due to the slow communication channels, styles in the west could lag behind by 25 to",
+    "rest": "30 years.",
+    "lists": [
+     false,
+     "ends with the ADP 'to'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'to'"
+    ]
+   },
+   {
+    "after": 18,
+    "first": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30",
+    "rest": "years.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   }
+  ],
+  "source": "FLEURS (CC-BY-4.0)"
+ },
+ {
+  "id": "not-good",
+  "lang": "en",
+  "text": "This is not a good time to change the glossary.",
+  "note": "\"not\" is on every stop-word list - and removing it reverses the meaning.",
+  "backend": "spacy",
+  "analysis": {
+   "lang": "en",
+   "backend": "spacy",
+   "tokens": [
+    {
+     "text": "This",
+     "lemma": "this",
+     "pos": "PRON",
+     "morph": "Number=Sing|PronType=Dem",
+     "dep": "nsubj",
+     "head": 1,
+     "stop": true,
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "is",
+     "lemma": "be",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin",
+     "dep": "ROOT",
+     "head": 1,
+     "stop": true,
+     "start": 5,
+     "end": 7
+    },
+    {
+     "text": "not",
+     "lemma": "not",
+     "pos": "PART",
+     "morph": "Polarity=Neg",
+     "dep": "neg",
+     "head": 1,
+     "stop": true,
+     "start": 8,
+     "end": 11
+    },
+    {
+     "text": "a",
+     "lemma": "a",
+     "pos": "DET",
+     "morph": "Definite=Ind|PronType=Art",
+     "dep": "det",
+     "head": 5,
+     "stop": true,
+     "start": 12,
+     "end": 13
+    },
+    {
+     "text": "good",
+     "lemma": "good",
+     "pos": "ADJ",
+     "morph": "Degree=Pos",
+     "dep": "amod",
+     "head": 5,
+     "stop": false,
+     "start": 14,
+     "end": 18
+    },
+    {
+     "text": "time",
+     "lemma": "time",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "attr",
+     "head": 1,
+     "stop": false,
+     "start": 19,
+     "end": 23
+    },
+    {
+     "text": "to",
+     "lemma": "to",
+     "pos": "PART",
+     "morph": "",
+     "dep": "aux",
+     "head": 7,
+     "stop": true,
+     "start": 24,
+     "end": 26
+    },
+    {
+     "text": "change",
+     "lemma": "change",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf",
+     "dep": "relcl",
+     "head": 5,
+     "stop": false,
+     "start": 27,
+     "end": 33
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art",
+     "dep": "det",
+     "head": 9,
+     "stop": true,
+     "start": 34,
+     "end": 37
+    },
+    {
+     "text": "glossary",
+     "lemma": "glossary",
+     "pos": "NOUN",
+     "morph": "Number=Sing",
+     "dep": "dobj",
+     "head": 7,
+     "stop": false,
+     "start": 38,
+     "end": 46
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "PunctType=Peri",
+     "dep": "punct",
+     "head": 1,
+     "stop": false,
+     "start": 46,
+     "end": 47
+    }
+   ],
+   "chunks": [
+    {
+     "text": "This",
+     "label": "NP",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "text": "a good time",
+     "label": "NP",
+     "start": 12,
+     "end": 23
+    },
+    {
+     "text": "the glossary",
+     "label": "NP",
+     "start": 34,
+     "end": 46
+    }
+   ],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "good",
+   "time",
+   "change",
+   "glossary"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "This",
+    "rest": "is not a good time to change the glossary.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "This is",
+    "rest": "not a good time to change the glossary.",
+    "lists": [
+     false,
+     "ends with the AUX 'is'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'is'"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "This is not",
+    "rest": "a good time to change the glossary.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "This is not a",
+    "rest": "good time to change the glossary.",
+    "lists": [
+     false,
+     "ends with the DET 'a'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'a'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "This is not a good",
+    "rest": "time to change the glossary.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "This is not a good time",
+    "rest": "to change the glossary.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "This is not a good time to",
+    "rest": "change the glossary.",
+    "lists": [
+     false,
+     "ends with the ADP 'to'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'to'"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "This is not a good time to change",
+    "rest": "the glossary.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "This is not a good time to change the",
+    "rest": "glossary.",
+    "lists": [
+     false,
+     "ends with the DET 'the'"
+    ],
+    "parse": [
+     false,
+     "ends with the DET 'the'"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "id-rapat",
+  "lang": "id",
+  "text": "Rapat akan dimulai di aula utama pada pukul sembilan pagi.",
+  "note": "Indonesian: the rule layer reads the closed-class words (di, akan, pada).",
+  "backend": "rules",
+  "analysis": {
+   "lang": "id",
+   "backend": "rules",
+   "tokens": [
+    {
+     "text": "Rapat",
+     "lemma": "rapat",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "akan",
+     "lemma": "akan",
+     "pos": "AUX",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 6,
+     "end": 10
+    },
+    {
+     "text": "dimulai",
+     "lemma": "dimulai",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 11,
+     "end": 18
+    },
+    {
+     "text": "di",
+     "lemma": "di",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 19,
+     "end": 21
+    },
+    {
+     "text": "aula",
+     "lemma": "aula",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 22,
+     "end": 26
+    },
+    {
+     "text": "utama",
+     "lemma": "utama",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 27,
+     "end": 32
+    },
+    {
+     "text": "pada",
+     "lemma": "pada",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 33,
+     "end": 37
+    },
+    {
+     "text": "pukul",
+     "lemma": "pukul",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 38,
+     "end": 43
+    },
+    {
+     "text": "sembilan",
+     "lemma": "sembilan",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 44,
+     "end": 52
+    },
+    {
+     "text": "pagi",
+     "lemma": "pagi",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 53,
+     "end": 57
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 57,
+     "end": 58
+    }
+   ],
+   "chunks": [],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "rapat",
+   "aula",
+   "utama",
+   "sembilan",
+   "pagi"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Rapat",
+    "rest": "akan dimulai di aula utama pada pukul sembilan pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Rapat akan",
+    "rest": "dimulai di aula utama pada pukul sembilan pagi.",
+    "lists": [
+     false,
+     "ends with the AUX 'akan'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'akan'"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Rapat akan dimulai",
+    "rest": "di aula utama pada pukul sembilan pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Rapat akan dimulai di",
+    "rest": "aula utama pada pukul sembilan pagi.",
+    "lists": [
+     false,
+     "ends with the ADP 'di'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'di'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Rapat akan dimulai di aula",
+    "rest": "utama pada pukul sembilan pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Rapat akan dimulai di aula utama",
+    "rest": "pada pukul sembilan pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Rapat akan dimulai di aula utama pada",
+    "rest": "pukul sembilan pagi.",
+    "lists": [
+     false,
+     "ends with the ADP 'pada'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'pada'"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Rapat akan dimulai di aula utama pada pukul",
+    "rest": "sembilan pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Rapat akan dimulai di aula utama pada pukul sembilan",
+    "rest": "pagi.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "ms-mesyuarat",
+  "lang": "ms",
+  "text": "Mesyuarat akan diadakan di dewan utama kerana ramai peserta hadir.",
+  "note": "Malay: the same idea, with Malay's own word lists.",
+  "backend": "rules",
+  "analysis": {
+   "lang": "ms",
+   "backend": "rules",
+   "tokens": [
+    {
+     "text": "Mesyuarat",
+     "lemma": "mesyuarat",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 0,
+     "end": 9
+    },
+    {
+     "text": "akan",
+     "lemma": "akan",
+     "pos": "AUX",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 10,
+     "end": 14
+    },
+    {
+     "text": "diadakan",
+     "lemma": "diadakan",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 15,
+     "end": 23
+    },
+    {
+     "text": "di",
+     "lemma": "di",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 24,
+     "end": 26
+    },
+    {
+     "text": "dewan",
+     "lemma": "dewan",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 27,
+     "end": 32
+    },
+    {
+     "text": "utama",
+     "lemma": "utama",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 33,
+     "end": 38
+    },
+    {
+     "text": "kerana",
+     "lemma": "kerana",
+     "pos": "SCONJ",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 39,
+     "end": 45
+    },
+    {
+     "text": "ramai",
+     "lemma": "ramai",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 46,
+     "end": 51
+    },
+    {
+     "text": "peserta",
+     "lemma": "peserta",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 52,
+     "end": 59
+    },
+    {
+     "text": "hadir",
+     "lemma": "hadir",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 60,
+     "end": 65
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 65,
+     "end": 66
+    }
+   ],
+   "chunks": [],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "mesyuarat",
+   "diadakan",
+   "dewan",
+   "utama",
+   "ramai",
+   "peserta",
+   "hadir"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Mesyuarat",
+    "rest": "akan diadakan di dewan utama kerana ramai peserta hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Mesyuarat akan",
+    "rest": "diadakan di dewan utama kerana ramai peserta hadir.",
+    "lists": [
+     false,
+     "ends with the AUX 'akan'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'akan'"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Mesyuarat akan diadakan",
+    "rest": "di dewan utama kerana ramai peserta hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Mesyuarat akan diadakan di",
+    "rest": "dewan utama kerana ramai peserta hadir.",
+    "lists": [
+     false,
+     "ends with the ADP 'di'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'di'"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Mesyuarat akan diadakan di dewan",
+    "rest": "utama kerana ramai peserta hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Mesyuarat akan diadakan di dewan utama",
+    "rest": "kerana ramai peserta hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Mesyuarat akan diadakan di dewan utama kerana",
+    "rest": "ramai peserta hadir.",
+    "lists": [
+     false,
+     "ends with the SCONJ 'kerana'"
+    ],
+    "parse": [
+     false,
+     "ends with the SCONJ 'kerana'"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Mesyuarat akan diadakan di dewan utama kerana ramai",
+    "rest": "peserta hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Mesyuarat akan diadakan di dewan utama kerana ramai peserta",
+    "rest": "hadir.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "vi-ga",
+  "lang": "vi",
+  "text": "Chúng tôi sẽ gặp nhau tại nhà ga gần chợ cũ vào sáng mai.",
+  "note": "Vietnamese is read syllable by syllable; function words like \"tại\" and \"sẽ\" are single syllables.",
+  "backend": "rules",
+  "analysis": {
+   "lang": "vi",
+   "backend": "rules",
+   "tokens": [
+    {
+     "text": "Chúng",
+     "lemma": "chúng",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 0,
+     "end": 5
+    },
+    {
+     "text": "tôi",
+     "lemma": "tôi",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 6,
+     "end": 9
+    },
+    {
+     "text": "sẽ",
+     "lemma": "sẽ",
+     "pos": "AUX",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 10,
+     "end": 12
+    },
+    {
+     "text": "gặp",
+     "lemma": "gặp",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 13,
+     "end": 16
+    },
+    {
+     "text": "nhau",
+     "lemma": "nhau",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 17,
+     "end": 21
+    },
+    {
+     "text": "tại",
+     "lemma": "tại",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 22,
+     "end": 25
+    },
+    {
+     "text": "nhà",
+     "lemma": "nhà",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 26,
+     "end": 29
+    },
+    {
+     "text": "ga",
+     "lemma": "ga",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 30,
+     "end": 32
+    },
+    {
+     "text": "gần",
+     "lemma": "gần",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 33,
+     "end": 36
+    },
+    {
+     "text": "chợ",
+     "lemma": "chợ",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 37,
+     "end": 40
+    },
+    {
+     "text": "cũ",
+     "lemma": "cũ",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 41,
+     "end": 43
+    },
+    {
+     "text": "vào",
+     "lemma": "vào",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 44,
+     "end": 47
+    },
+    {
+     "text": "sáng",
+     "lemma": "sáng",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 48,
+     "end": 52
+    },
+    {
+     "text": "mai",
+     "lemma": "mai",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 53,
+     "end": 56
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 56,
+     "end": 57
+    }
+   ],
+   "chunks": [],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "chợ",
+   "mai"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Chúng",
+    "rest": "tôi sẽ gặp nhau tại nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Chúng tôi",
+    "rest": "sẽ gặp nhau tại nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Chúng tôi sẽ",
+    "rest": "gặp nhau tại nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     false,
+     "ends with the AUX 'sẽ'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'sẽ'"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Chúng tôi sẽ gặp",
+    "rest": "nhau tại nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Chúng tôi sẽ gặp nhau",
+    "rest": "tại nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Chúng tôi sẽ gặp nhau tại",
+    "rest": "nhà ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     false,
+     "ends with the ADP 'tại'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'tại'"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà",
+    "rest": "ga gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga",
+    "rest": "gần chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga gần",
+    "rest": "chợ cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga gần chợ",
+    "rest": "cũ vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 11,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga gần chợ cũ",
+    "rest": "vào sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 12,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga gần chợ cũ vào",
+    "rest": "sáng mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 13,
+    "first": "Chúng tôi sẽ gặp nhau tại nhà ga gần chợ cũ vào sáng",
+    "rest": "mai.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "tl-palengke",
+  "lang": "tl",
+  "text": "Pupunta kami sa palengke bukas ng umaga at bibili ng prutas.",
+  "note": "Filipino: \"sa\", \"ng\" and \"at\" cannot end a clause.",
+  "backend": "rules",
+  "analysis": {
+   "lang": "tl",
+   "backend": "rules",
+   "tokens": [
+    {
+     "text": "Pupunta",
+     "lemma": "pupunta",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 0,
+     "end": 7
+    },
+    {
+     "text": "kami",
+     "lemma": "kami",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 8,
+     "end": 12
+    },
+    {
+     "text": "sa",
+     "lemma": "sa",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 13,
+     "end": 15
+    },
+    {
+     "text": "palengke",
+     "lemma": "palengke",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 16,
+     "end": 24
+    },
+    {
+     "text": "bukas",
+     "lemma": "bukas",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 25,
+     "end": 30
+    },
+    {
+     "text": "ng",
+     "lemma": "ng",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 31,
+     "end": 33
+    },
+    {
+     "text": "umaga",
+     "lemma": "umaga",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 34,
+     "end": 39
+    },
+    {
+     "text": "at",
+     "lemma": "at",
+     "pos": "CCONJ",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 40,
+     "end": 42
+    },
+    {
+     "text": "bibili",
+     "lemma": "bibili",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 43,
+     "end": 49
+    },
+    {
+     "text": "ng",
+     "lemma": "ng",
+     "pos": "ADP",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": true,
+     "start": 50,
+     "end": 52
+    },
+    {
+     "text": "prutas",
+     "lemma": "prutas",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 53,
+     "end": 59
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 59,
+     "end": 60
+    }
+   ],
+   "chunks": [],
+   "entities": [],
+   "complete": true,
+   "reason": "ends with sentence-final punctuation"
+  },
+  "keywords": [
+   "pupunta",
+   "palengke",
+   "bukas",
+   "umaga",
+   "bibili",
+   "prutas"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "Pupunta",
+    "rest": "kami sa palengke bukas ng umaga at bibili ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "Pupunta kami",
+    "rest": "sa palengke bukas ng umaga at bibili ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 3,
+    "first": "Pupunta kami sa",
+    "rest": "palengke bukas ng umaga at bibili ng prutas.",
+    "lists": [
+     false,
+     "ends with the ADP 'sa'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'sa'"
+    ]
+   },
+   {
+    "after": 4,
+    "first": "Pupunta kami sa palengke",
+    "rest": "bukas ng umaga at bibili ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 5,
+    "first": "Pupunta kami sa palengke bukas",
+    "rest": "ng umaga at bibili ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 6,
+    "first": "Pupunta kami sa palengke bukas ng",
+    "rest": "umaga at bibili ng prutas.",
+    "lists": [
+     false,
+     "ends with the ADP 'ng'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'ng'"
+    ]
+   },
+   {
+    "after": 7,
+    "first": "Pupunta kami sa palengke bukas ng umaga",
+    "rest": "at bibili ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 8,
+    "first": "Pupunta kami sa palengke bukas ng umaga at",
+    "rest": "bibili ng prutas.",
+    "lists": [
+     false,
+     "ends with the CCONJ 'at'"
+    ],
+    "parse": [
+     false,
+     "ends with the CCONJ 'at'"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "Pupunta kami sa palengke bukas ng umaga at bibili",
+    "rest": "ng prutas.",
+    "lists": [
+     true,
+     "no sign of an unfinished clause"
+    ],
+    "parse": [
+     true,
+     "no sign of an unfinished clause"
+    ]
+   },
+   {
+    "after": 10,
+    "first": "Pupunta kami sa palengke bukas ng umaga at bibili ng",
+    "rest": "prutas.",
+    "lists": [
+     false,
+     "ends with the ADP 'ng'"
+    ],
+    "parse": [
+     false,
+     "ends with the ADP 'ng'"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ },
+ {
+  "id": "th-greeting",
+  "lang": "th",
+  "text": "สวัสดีครับ ทุกคน ยินดีต้อนรับสู่การประชุมวันนี้",
+  "note": "Thai has no spaces between words, so there is no rule layer: it is never held.",
+  "backend": "rules",
+  "analysis": {
+   "lang": "th",
+   "backend": "rules",
+   "tokens": [
+    {
+     "text": "สวัสดีครับ",
+     "lemma": "สวัสดีครับ",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "ทุกคน",
+     "lemma": "ทุกคน",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 11,
+     "end": 16
+    },
+    {
+     "text": "ยินดีต้อนรับสู่การประชุมวันนี้",
+     "lemma": "ยินดีต้อนรับสู่การประชุมวันนี้",
+     "pos": "X",
+     "morph": "",
+     "dep": "",
+     "head": -1,
+     "stop": false,
+     "start": 17,
+     "end": 47
+    }
+   ],
+   "chunks": [],
+   "entities": [],
+   "complete": true,
+   "reason": "language without word spaces: never held"
+  },
+  "keywords": [
+   "สวัสดีครับ",
+   "ทุกคน",
+   "ยินดีต้อนรับสู่การประชุมวันนี้"
+  ],
+  "cuts": [
+   {
+    "after": 1,
+    "first": "สวัสดีครับ",
+    "rest": "ทุกคน ยินดีต้อนรับสู่การประชุมวันนี้",
+    "lists": [
+     true,
+     "language without word spaces: never held"
+    ],
+    "parse": [
+     true,
+     "language without word spaces: never held"
+    ]
+   },
+   {
+    "after": 2,
+    "first": "สวัสดีครับ ทุกคน",
+    "rest": "ยินดีต้อนรับสู่การประชุมวันนี้",
+    "lists": [
+     true,
+     "language without word spaces: never held"
+    ],
+    "parse": [
+     true,
+     "language without word spaces: never held"
+    ]
+   }
+  ],
+  "source": "written for this site"
+ }
+]

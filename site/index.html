@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Polyglot Relay knows a sentence is finished — an interactive NLP explainer</title>
+<meta name="description" content="An interactive walk through the NLP methods Polyglot Relay uses to caption live speech: tokenization, tagging, dependency parsing, chunking, named entities, and the hold-and-merge rule.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Polyglot <span>NLP Explorer</span></a>
+    <nav aria-label="Sections">
+      <a href="#cuts">Where it cuts</a>
+      <a href="#methods">The methods</a>
+      <a href="#hold">Hold &amp; merge</a>
+      <a href="#try">Try it</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Polyglot Relay · interactive explainer</p>
+        <h1>How a live captioning system knows you haven’t finished your sentence</h1>
+        <p class="lead">A microphone cuts speech wherever the speaker pauses, and people pause in the middle of clauses.
+          Translate each piece on its own and the meaning breaks. Polyglot Relay uses classic NLP methods to notice a
+          half-finished clause, hold it back, and join it to what comes next.</p>
+        <div class="cta">
+          <a class="btn primary" href="#cuts">Explore where a sentence can be cut</a>
+          <a class="btn" href="#hold">Watch the hold-and-merge rule</a>
+        </div>
+      </div>
+      <div class="card compare" aria-labelledby="cmp-title">
+        <h3 id="cmp-title" class="sr-only">A real sentence cut by a pause, translated both ways</h3>
+        <h3>The microphone paused here</h3>
+        <div class="slicebar">
+          <div class="slice a"><small>Slice A</small>However, due to the slow communication channels, Styles in the</div>
+          <div class="slice b"><small>Slice B</small>West could lag behind by 25 to 30 years.</div>
+        </div>
+        <h3>Translated separately → Indonesian</h3>
+        <div class="slicebar">
+          <div class="slice a bad"><small>A</small>Namun, karena saluran komunikasi lambat, Styles di</div>
+          <div class="slice b bad"><small>B</small>Barat bisa lag belakang oleh 25 sampai 30 tahun.</div>
+        </div>
+        <h3>Held and joined first → Indonesian</h3>
+        <div class="slicebar">
+          <div class="slice ab"><small>A + B</small>Namun, karena saluran komunikasi lambat, Styles di Barat bisa tertinggal 25 sampai 30 tahun.</div>
+        </div>
+        <p class="cap">Real output of the running system (LibreTranslate, 20 Dec 2026). Sentence from the FLEURS test
+          set (CC-BY-4.0). “lag belakang” is machine-translation noise from the split; the joined sentence reads as one clause.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="pipeline" role="list" aria-label="Where the analysis sits in the pipeline">
+        <div class="step" role="listitem"><b>1 · Hear</b>Browser slices the microphone at pauses (2–8 s)</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step" role="listitem"><b>2 · Transcribe</b>Whisper or Gemini turns audio into text</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step new" role="listitem"><b>3 · Analyse</b>Is the clause finished? (this site)</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step new" role="listitem"><b>4 · Hold / join</b>Wait for the next slice, then merge</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step" role="listitem"><b>5 · Translate</b>Per-language worker pools</div><span class="arrow" aria-hidden="true">→</span>
+        <div class="step" role="listitem"><b>6 · Caption</b>Dashboard shows every language</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuts">
+    <div class="wrap">
+      <p class="eyebrow">1 · The problem</p>
+      <h2>Where would the microphone cut?</h2>
+      <p class="intro">Pick a sentence and click between any two words: that is where a pause could land. Each gap is
+        coloured by the verdict on the words before it. A dashed amber gap means “the speaker cannot have finished
+        there”, so the system holds the fragment. A solid green gap means it can be sent on.</p>
+      <div class="card">
+        <div class="controls">
+          <label class="field">Sentence <select id="pick-cuts" aria-label="Sentence for the cut explorer"></select></label>
+          <div class="field" id="detector-wrap">Detector
+            <div class="seg" role="radiogroup" aria-label="Which detector colours the gaps">
+              <label><input type="radio" name="detector" value="lists" checked><span>Word lists</span></label>
+              <label><input type="radio" name="detector" value="parse"><span>Lists + dependency parse</span></label>
+            </div>
+          </div>
+        </div>
+        <div id="cut-explorer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="wrap">
+      <p class="eyebrow">2 · The methods</p>
+      <h2>Seven NLP methods, and what each one is really for</h2>
+      <p class="intro">You asked for tokenization, POS tagging, morphological analysis, stop-word removal, chunking and
+        named-entity recognition, plus a dependency parse. Each has a job here, and one of them deliberately
+        <em>isn’t</em> used where you might expect. Pick a sentence and switch the method.</p>
+      <div class="card">
+        <div class="controls">
+          <label class="field">Sentence <select id="pick-methods" aria-label="Sentence for the methods"></select></label>
+        </div>
+        <div class="tabs" role="tablist" aria-label="NLP method" id="method-tabs"></div>
+        <div class="panel" id="method-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hold">
+    <div class="wrap">
+      <p class="eyebrow">3 · Hold and merge</p>
+      <h2>What the system does with a half-finished clause</h2>
+      <p class="intro">Take the cut you selected above. Set how long the transcriber takes and when the speaker’s next
+        slice reaches the server, and see whether the fragment is joined to it or sent alone. The “first version”
+        option replays a bug found while testing end to end: a fixed 6-second timer, started when the transcript was
+        ready, could send a fragment on while its continuation was still being transcribed.</p>
+      <div class="card">
+        <div id="sim-cut" class="note" aria-live="polite"></div>
+        <div class="presets" id="presets" aria-label="Scenarios"></div>
+        <div class="sim-grid">
+          <div class="sliders" id="sliders"></div>
+          <div>
+            <div class="timeline" id="timeline"></div>
+            <div class="outcome" id="outcome" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <p class="eyebrow">4 · Try it</p>
+      <h2>Type, and watch the verdict change</h2>
+      <p class="intro">This runs the rule layer of the real system, ported to JavaScript and tested against the Python
+        code on more than 300 fragments. It uses the word lists only: the dependency parse needs spaCy, so it is shown
+        for the English examples above as recorded results and cannot run in your browser.</p>
+      <div class="card">
+        <div class="controls">
+          <label class="field">Language
+            <select id="play-lang" aria-label="Language of the text">
+              <option value="en">English</option><option value="id">Indonesian</option><option value="ms">Malay</option>
+              <option value="vi">Vietnamese</option><option value="tl">Filipino (Tagalog)</option>
+              <option value="th">Thai (never held)</option><option value="my">Burmese (never held)</option>
+              <option value="km">Khmer (never held)</option><option value="lo">Lao (never held)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field" for="play-text">Text a speaker has said so far</label>
+        <textarea id="play-text" spellcheck="false" aria-describedby="play-verdict">We will meet at the</textarea>
+        <div class="examples" id="play-examples" aria-label="Examples"></div>
+        <div class="play-out" id="play-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <p class="eyebrow">5 · Evidence</p>
+      <h2>Does it work? Measured on sentences I had not looked at</h2>
+      <p class="intro" id="evidence-intro"></p>
+      <div id="charts"></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <p class="eyebrow">6 · Honest limits</p>
+      <h2>What this does not do, and what it does not prove</h2>
+      <div class="card">
+        <ul class="limits">
+          <li><b>Stop words are never removed from text sent to translation.</b> “not”, “the” and “will” carry negation,
+            definiteness and tense. Stop-word removal is used only to pick key terms for the glossary.</li>
+          <li><b>Only English has a dependency parser.</b> Indonesian, Malay, Vietnamese and Filipino use word lists. Thai,
+            Burmese, Khmer and Lao have no word spaces and no parser here, so they are never held.</li>
+          <li><b>The parse adds little over the word lists.</b> In the translation test the difference was within noise for
+            four of five targets. Most of the benefit comes from the lists; the parse is what also supplies lemmas, chunks and names.</li>
+          <li><b>The gain is modest.</b> Between +0.3 and +1.1 chrF on average, and among the cuts that were held, about a
+            quarter to a third of sentences got slightly worse.</li>
+          <li><b>Random cuts are not real pauses.</b> The test cut each sentence at a random word. Real speakers pause more
+            often at clause boundaries, where nothing needs holding, so these numbers probably overstate the benefit on
+            live speech. I have not measured it on live speech.</li>
+          <li><b>Translation used LibreTranslate</b>, not Gemini, and live latency was not measured: a held caption appears one slice later.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Companion site to <a href="https://github.com/winpyishanhtat/polyglot-relay">Polyglot Relay</a>. The numbers,
+      word lists and example analyses on this page are exported from that project by <code>tools/export_data.py</code>.</div>
+    <div>Example sentences are written for this site, except the one marked FLEURS (Google FLEURS, CC-BY-4.0).
+      English parses by spaCy 3.8 with <code>en_core_web_sm</code> (MIT). Site code: MIT licence.</div>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
