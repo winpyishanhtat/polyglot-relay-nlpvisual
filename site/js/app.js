@@ -1,5 +1,5 @@
 import { createRules } from "./rules.js";
-import { simulate, defaultHold, OLD_FIXED_WAIT } from "./sim-model.js";
+import { simulate, defaultHold } from "./sim-model.js";
 import { arcDiagram } from "./arcs.js";
 import { renderEvidence } from "./charts.js";
 import { h, s, clear } from "./dom.js";
@@ -32,7 +32,7 @@ const rules = createRules(lexicon);
 
 const state = {
   id: "station", cutIndex: 0, detector: "lists", method: "tok", punctArcs: false,
-  sim: { tA: 3, gap: 5, tB: 3, hold: defaultHold(8), mode: "new" },
+  sim: { tA: 3, gap: 5, tB: 3, hold: defaultHold(8) },
 };
 const example = () => gallery.find((g) => g.id === state.id) ?? gallery[0];
 const verdictOf = (cut) => (state.detector === "parse" && example().lang === "en" ? cut.parse : cut.lists);
@@ -304,10 +304,9 @@ function renderMethods() {
 
 /* ---------- 3. hold and merge ---------- */
 const PRESETS = [
-  { name: "Speaker carries straight on", v: { tA: 3, gap: 5, tB: 3, hold: defaultHold(8), mode: "new" } },
-  { name: "Speaker really stopped", v: { tA: 3, gap: 16, tB: 3, hold: defaultHold(8), mode: "new" } },
-  { name: "Busy transcriber", v: { tA: 4, gap: 9, tB: 12, hold: defaultHold(8), mode: "new" } },
-  { name: "The first version’s mistake", v: { tA: 3, gap: 5, tB: 5, hold: defaultHold(8), mode: "old" } },
+  { name: "Speaker carries straight on", v: { tA: 3, gap: 5, tB: 3, hold: defaultHold(8) } },
+  { name: "Speaker really stopped", v: { tA: 3, gap: 16, tB: 3, hold: defaultHold(8) } },
+  { name: "Busy transcriber", v: { tA: 4, gap: 9, tB: 12, hold: defaultHold(8) } },
 ];
 const SLIDERS = [
   { key: "tA", label: "Transcribing slice A takes", min: 1, max: 14, step: 0.5, unit: "s" },
@@ -320,11 +319,6 @@ function buildSimControls() {
   clear(document.getElementById("presets"), PRESETS.map((p) => h("button", { type: "button", class: "btn",
     onclick: () => { Object.assign(state.sim, p.v); buildSimControls(); renderSim(); } }, p.name)));
   clear(document.getElementById("sliders"),
-    h("div", { class: "field" }, "Rule",
-      h("div", { class: "seg", role: "radiogroup", "aria-label": "Which version of the rule" },
-        [["new", "Now: counted from the audio"], ["old", `First version: fixed ${OLD_FIXED_WAIT} s`]].map(([v, label]) =>
-          h("label", null, h("input", { type: "radio", name: "simmode", value: v, checked: state.sim.mode === v,
-            onchange: () => { state.sim.mode = v; renderSim(); } }), h("span", null, label))))),
     SLIDERS.map((sl) => {
       const out = h("span", { class: "rangeval" }, `${state.sim[sl.key]} ${sl.unit}`);
       const input = h("input", { type: "range", min: sl.min, max: sl.max, step: sl.step, value: state.sim[sl.key], id: `sim-${sl.key}`,
@@ -344,8 +338,7 @@ function renderSim() {
     held ? "" : " (a finished clause is not held: pick a dashed-amber gap in the first section to see a hold)");
 
   const params = { transcribeA: state.sim.tA, gap: state.sim.gap, transcribeB: state.sim.tB, hold: state.sim.hold, aComplete: !held };
-  const r = simulate({ ...params, mode: state.sim.mode });
-  const currentRule = state.sim.mode === "old" ? simulate({ ...params, mode: "new" }) : r;
+  const r = simulate(params);
   drawTimeline(r);
 
   const box = (cls, label, text) => h("div", { class: `slice ${cls}` }, h("small", null, label), text);
@@ -357,8 +350,6 @@ function renderSim() {
   clear(out, h("b", null, heading),
     r.outcome === "merged" && h("div", { class: "slicebar", style: { marginTop: "10px" } }, box("ab", "Translated together", `${cut.first} ${cut.rest}`)),
     r.outcome === "alone" && h("div", { class: "slicebar", style: { marginTop: "10px" } }, box("a bad", "A, on its own", cut.first), box("b bad", "B, later", cut.rest)),
-    r.outcome === "alone" && state.sim.mode === "old" && currentRule.outcome === "merged" &&
-      h("p", { class: "note warn" }, `With the current rule this would have merged: slice B reached the server at ${state.sim.gap} s, before the wait of ${state.sim.hold} s ended. The first version started its ${OLD_FIXED_WAIT} s timer only when A’s transcript was ready, and did not notice that B was still being transcribed.`),
     h("ol", { class: "events" }, r.events.map((e) => h("li", null, h("b", null, `${e.t.toFixed(1)} s`), "  ", e.label))));
 }
 

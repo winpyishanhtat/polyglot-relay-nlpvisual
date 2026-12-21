@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { simulate, defaultHold, TICK } from "../site/js/sim-model.js";
 
-const base = { transcribeA: 3, transcribeB: 3, hold: 10, mode: "new", aComplete: false };
+const base = { transcribeA: 3, transcribeB: 3, hold: 10, aComplete: false };
 
 test("a finished clause is sent as soon as it is transcribed", () => {
   const r = simulate({ ...base, gap: 5, aComplete: true });
@@ -23,24 +23,16 @@ test("the speaker really stopped: after the wait the fragment goes on alone", ()
   assert.equal(r.flushAt, 10);
 });
 
-test("a slow transcriber of slice B does not make the new rule give up", () => {
+test("a slow transcriber of slice B does not make the rule give up", () => {
   const r = simulate({ ...base, gap: 9, transcribeB: 12 });
   assert.equal(r.outcome, "merged", "B was received before the wait ended, so it is waited for");
   assert.equal(r.sentAt, 21);
 });
 
-test("the old fixed timer lost exactly that race", () => {
-  const old = simulate({ ...base, mode: "old", gap: 9, transcribeB: 4 });
-  assert.equal(old.outcome, "alone");
-  const now = simulate({ ...base, mode: "new", gap: 9, transcribeB: 4 });
-  assert.equal(now.outcome, "merged");
-});
-
-test("old timer counted from the transcript, not from the audio", () => {
-  const old = simulate({ ...base, mode: "old", transcribeA: 10, gap: 12 });
-  assert.equal(old.deadline, 16);
-  const now = simulate({ ...base, mode: "new", transcribeA: 10, gap: 12 });
-  assert.equal(now.deadline, 10);
+test("the wait is counted from the audio, not from the transcript", () => {
+  const r = simulate({ ...base, transcribeA: 8, gap: 12 });
+  assert.equal(r.deadline, 10);
+  assert.equal(r.outcome, "alone");
 });
 
 test("a fragment whose transcript only arrives after the wait is sent at once unless the next slice is here", () => {

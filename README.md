@@ -18,7 +18,7 @@ clause, holds it, and joins it to the next slice. This site lets you see and pok
 | **Where it cuts** | Click any gap between words; see whether the system would hold or send, why, and the reason in plain words (word lists vs. dependency parse) |
 | **Your turn** | A quiz: eight real cut points, guess hold or send, and see the system's real answer |
 | **The methods** | Tokenization, morphological analysis (lemmas), POS tagging, dependency parse (arc diagram), stop-word removal, chunking and named-entity recognition, each with what it is *for* in the project and a tag key in plain words |
-| **Hold & merge** | A simulator of the live rule: slice timing, transcription time and wait limit, including the bug the first version had |
+| **Hold & merge** | A simulator of the live rule: slice timing, transcription time and wait limit |
 | **A real example** | One sentence translated both ways by the running system |
 | **Try it** | Type text in nine languages and watch the verdict change; runs the real rule layer in your browser |
 | **Evidence** | The measured results on held-out FLEURS sentences, with confidence intervals |
