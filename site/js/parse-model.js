@@ -8,6 +8,21 @@ const SUBORDINATORS = new Set("if because although though while whereas unless w
 export const toTokens = (tree) => tree.map(([text, pos, dep, head, punct]) => ({ text, pos, dep, head, punct: Boolean(punct) }));
 
 /**
+ * How the parse relates to the system's real answer for one stopping point. The word lists answer first; the parse is
+ * only asked when they find nothing. `parseMissed` is true when the lists catch an unfinished clause that the parse
+ * alone would have called finished: spaCy was trained on whole sentences and can mis-tag a word in a cut-off one.
+ * @param cut an entry of gallery.json with `lists`, `parse`, `tree` (English) and `parseOnly`
+ */
+export function systemVsParse(cut) {
+  const [done, why] = cut.parse;
+  const listsDecided = cut.lists[1] !== "no sign of an unfinished clause";
+  const [parseDone] = cut.parseOnly;
+  const last = toTokens(cut.tree).filter((t) => !t.punct).at(-1);
+  return { done, why, decidedBy: listsDecided ? "lists" : "parse", parseDone,
+    parseMissed: listsDecided && !cut.lists[0] && parseDone, last };
+}
+
+/**
  * @returns { done, why, decidedBy, checks } where `checks` lists every check in the order the system makes them:
  * { id, question, hit, detail, why }. The first hit decides; `reached` is false for the checks after it.
  */

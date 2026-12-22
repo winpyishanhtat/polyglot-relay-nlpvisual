@@ -3,7 +3,7 @@
 import { h, clear } from "./dom.js";
 import { ladder, plainReason, tagName } from "./plain.js";
 import { LANG_NAME, chip } from "./views.js";
-import { parseChecks } from "./parse-model.js";
+import { parseChecks, systemVsParse } from "./parse-model.js";
 
 const AUTOPLAY_MS = 4200;
 
@@ -108,10 +108,13 @@ function wordsVisual({ ex, cut, rules }) {
 function parseVisual({ ex, cut, views }) {
   if (!cut.tree) return views.parseFragmentView(ex, cut);
   const r = parseChecks(cut.tree);
+  const sys = systemVsParse(cut);
   return h("div", null, views.parseFragmentView(ex, cut),
     h("p", { class: "verdict-line" }, "The parse on its own says: ", r.done
       ? h("span", { class: "verdict send" }, "✓ Finished") : h("span", { class: "verdict hold" }, "⏸ Unfinished"),
     " ", h("span", { class: "note" }, plainReason(r.why))),
+    sys.parseMissed && h("p", { class: "callout" }, h("b", null, "Here the parse is wrong. "),
+      `Cut off at “${sys.last.text}”, spaCy tagged it ${sys.last.pos}, not a determiner. The word lists catch it in the next step.`),
     h("p", { class: "note" }, "The section “The parse” below shows all five checks for any stopping point."));
 }
 

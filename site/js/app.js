@@ -5,7 +5,7 @@ import { h, clear } from "./dom.js";
 import { tagName, plainReason } from "./plain.js";
 import { mountStory } from "./story.js";
 import { mountQuiz } from "./quiz.js";
-import { parseChecks } from "./parse-model.js";
+import { parseChecks, systemVsParse } from "./parse-model.js";
 import { LANG_NAME, chip, tagKey, unavailable, createViews } from "./views.js";
 
 async function load(name) {
@@ -152,8 +152,7 @@ function renderParse() {
   if (!cut) return;
   if (!cut.tree) { clear(root, views.needsParser(ex, "A dependency parse")); return; }
   const r = parseChecks(cut.tree);
-  const [, listsWhy] = cut.lists;
-  const listsDecided = listsWhy !== "no sign of an unfinished clause";
+  const sys = systemVsParse(cut);
   const changed = ex.cuts.filter((c) => c.lists[0] !== c.parse[0]);
   clear(root,
     h("div", { class: "detail" }, h("div", { class: "slice a" }, h("small", null, "The text so far"), cut.first)),
@@ -165,11 +164,15 @@ function renderParse() {
         h("span", null, h("b", null, c.question), kind !== "skipped" && h("span", { class: "note" }, " ", c.hit ? c.detail : "No."),
           kind === "skipped" && h("span", { class: "note" }, " Not needed: an earlier check already decided.")));
     })),
-    h("p", { class: "verdict-line" }, "The parse on its own: ", verdictChip(r.done), " ", h("span", { class: "note" }, plainReason(r.why))),
-    h("p", null, h("b", null, "Together with the word lists: "), listsDecided
-      ? `the lists decide first (${plainReason(listsWhy)}), and the parse is only asked when they find nothing, so it is not needed here.`
-      : r.done ? "the lists found nothing and the parse agrees: the clause could be finished."
-        : "the lists found nothing, but the parse did: this unfinished verdict is one the word lists alone would miss."),
+    h("div", { class: "answer" },
+      h("p", { class: "verdict-line" }, h("b", null, "The system’s answer: "), verdictChip(sys.done), " ",
+        h("span", { class: "note" }, plainReason(sys.why), sys.decidedBy === "lists" ? " (decided by the word lists, which run first)" : " (decided by the parse)")),
+      h("p", { class: "verdict-line" }, "The parse on its own: ", verdictChip(r.done), " ", h("span", { class: "note" }, plainReason(r.why))),
+      sys.parseMissed && h("p", { class: "callout" }, h("b", null, "The parse alone gets this one wrong. "),
+        `Cut off here, spaCy read the last word “${sys.last.text}” as ${sys.last.pos} (attached as “${sys.last.dep}”), so none of the five checks fires. `,
+        "It was trained on whole sentences and can mis-tag a word in a fragment. The word lists catch it, which is why they run first and why the parse only adds to them."),
+      !sys.parseMissed && sys.decidedBy === "parse" && !sys.done && h("p", { class: "note" }, "The word lists found nothing here; only the parse sees that the clause is unfinished."),
+      !sys.parseMissed && sys.decidedBy === "parse" && sys.done && h("p", { class: "note" }, "The word lists found nothing and the parse agrees: the clause could be finished.")),
     h("h3", null, "What the parse adds to the word lists in this sentence"),
     h("p", { class: "summary" }, changed.length
       ? `The parse changes ${changed.length} of ${ex.cuts.length} verdicts here: the stopping points highlighted below.`

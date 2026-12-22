@@ -289,6 +289,8 @@ section.tldr { padding-top: 40px; }
 
 .tbl tr.diff > * { background: var(--hold-soft); }
 .tbl tr.now > th { box-shadow: inset 3px 0 0 var(--accent); }
+.answer { margin: 14px 0; }
+.callout { margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--hold, #d9a441); background: var(--hold-soft); border-radius: 6px; }
 #parse-root h3 { margin: 22px 0 8px; font-size: 1.05rem; }
 .tablewrap { overflow-x: auto; }
 .tablewrap .tbl { min-width: 560px; }
