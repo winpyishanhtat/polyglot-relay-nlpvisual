@@ -2,7 +2,7 @@
   "name": "polyglot-nlp-explorer",
   "version": "1.0.0",
   "private": true,
-  "description": "An interactive explanation of how Polyglot Relay uses NLP methods to caption live speech",
+  "description": "An interactive explanation of the NLP methods Polyglot Relay uses to read a sentence",
   "license": "MIT",
   "type": "module",
   "scripts": {

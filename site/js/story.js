@@ -1,31 +1,31 @@
-// "Follow one sentence": six steps from microphone to caption, for the sentence and cut chosen on the page.
-// The explanation is plain language; the picture on the right is built from the real data for that cut.
-import { h, s, clear } from "./dom.js";
+// "Follow one sentence": six steps through the language-analysis module, for the sentence and stopping point chosen
+// on the page. The explanation is plain language; the picture beside it is built from the real data.
+import { h, clear } from "./dom.js";
 import { ladder, plainReason, tagName } from "./plain.js";
-import { mulberry32 } from "./quiz-model.js";
+import { LANG_NAME, chip } from "./views.js";
+import { parseChecks } from "./parse-model.js";
 
-const TARGETS = [["id", "Indonesian"], ["ms", "Malay"], ["vi", "Vietnamese"], ["tl", "Filipino"], ["th", "Thai"], ["my", "Burmese"], ["km", "Khmer"], ["lo", "Lao"]];
 const AUTOPLAY_MS = 4200;
 
 const STEPS = [
-  { id: "hear", short: "Hear", title: "The browser listens, and cuts at pauses",
-    text: "The microphone is recorded in the browser. When the speaker pauses for about a third of a second, the audio is cut into a slice 2–8 seconds long.",
-    why: "People pause to breathe or think, not only at the end of a sentence, so a cut can land in the middle of a clause.", code: "ui/live_slicer.js" },
-  { id: "transcribe", short: "Transcribe", title: "Each slice becomes text",
-    text: "Every slice is sent to speech-to-text (Whisper, or Gemini for some languages) and comes back as plain text.",
-    why: "From here on the system only has words: it cannot hear that the speaker is about to carry on.", code: "web_ui.py · live slice" },
-  { id: "analyse", short: "Analyse", title: "Has the speaker finished the clause?",
-    text: "Before translating, the system looks for evidence, cheapest first: the end punctuation, then the last word, then (English only) the grammar parse. It stops at the first evidence it finds.",
-    why: "This is where the NLP methods earn their place. The last word is usually enough: nothing can end on “the”.", code: "linguistics.completeness()" },
-  { id: "hold", short: "Hold", title: "An unfinished clause waits",
-    text: "Instead of being translated, the text goes to a waiting room, until the next slice arrives or the wait runs out.",
-    why: "If the speaker really stopped there, waiting only delays the caption a little. That is why the wait is limited.", code: "web_ui.py · _after_hold" },
-  { id: "merge", short: "Merge", title: "The next slice joins the front of the line",
-    text: "When the next slice has been transcribed, the held text is put in front of it, and the two are treated as one piece of speech.",
-    why: "The translators now see the whole clause, so “at the” and “old station” are no longer in different requests.", code: "web_ui.py · _after_hold" },
-  { id: "translate", short: "Translate", title: "One clause, translated once per language",
-    text: "The finished clause goes to the worker pool of every target language, and the captions appear on every screen.",
-    why: "A fragment translated alone is a guess about what is missing; a whole clause is not.", code: "per-language worker pools" },
+  { id: "text", short: "Text", title: "The module is given some text",
+    text: "A piece of text and the language it is in. Nothing else: no audio, and often no punctuation.",
+    why: "It cannot hear that the speaker is about to carry on, so it has to judge from the words alone.", code: "linguistics.analyse(text, lang)" },
+  { id: "words", short: "Words", title: "Split into words, and label each one",
+    text: "Tokenization cuts the text into words and punctuation marks. Part-of-speech tagging then labels each word: noun, verb, preposition… English uses spaCy’s tagger. The other languages with word spaces use a list of closed-class words (the, at, and, di, akan…) and leave every other word unlabelled.",
+    why: "The label of the last word is the main clue: an article, a preposition, a conjunction or a helper verb cannot end a clause.", code: "linguistics.tokenize() · spaCy" },
+  { id: "parse", short: "Parse", title: "English only: read the grammar",
+    text: "A dependency parse links every word to the word it depends on. Five checks then look at the result: does the text end on an article, on a preposition with nothing after it, or on a joining word like “and”? Is there an “if…” clause with no main clause? Six words and no verb?",
+    why: "The word lists look only at the last word. The parse sees how all the words connect, so it can notice a missing object, a missing main clause or a missing verb.", code: "linguistics._parse_verdict()" },
+  { id: "verdict", short: "Verdict", title: "Is the clause finished?",
+    text: "The module looks for evidence, cheapest first: the end punctuation, then the last word, then (English only) the dependency parse. It stops at the first evidence it finds.",
+    why: "The last word is usually enough: nothing can end on “the”. The parse catches what the word lists cannot, such as a preposition with no object.", code: "linguistics.completeness()" },
+  { id: "terms", short: "Key terms", title: "The same analysis picks out key terms",
+    text: "Stop words (the, of, will…) are set aside. The remaining nouns, names, verbs and adjectives are reduced to their lemma, “museums” → “museum”, and each is kept once. This step uses the whole sentence.",
+    why: "Reducing words to their dictionary form makes “museum” and “museums” one term. The sentence itself is never changed: stop words are only skipped when choosing terms.", code: "linguistics.keywords()" },
+  { id: "names", short: "Names", title: "…and the names",
+    text: "Named-entity recognition labels spans of the text: PERSON, GPE (a country or city), ORG… Only names of people, places, organisations and the like are counted. Dates and numbers are recognised but ignored. This step uses the whole sentence.",
+    why: "Counting the names a session keeps using shows which ones matter. Only English has a name finder here.", code: "linguistics.names()" },
 ];
 
 export function mountStory(root, api) {
@@ -66,22 +66,15 @@ export function mountStory(root, api) {
 
   function render() {
     const ctx = api.context();
-    const held = ctx.held;
-    clear(pipe, STEPS.map((st, i) => {
-      const skipped = !held && (st.id === "hold" || st.id === "merge");
-      return h("li", null, h("button", { type: "button", class: `st-node${i === step ? " active" : ""}${i < step ? " done" : ""}${skipped ? " skipped" : ""}`,
-        "aria-current": i === step ? "step" : "false", onclick: () => go(i) },
-        h("span", { class: "st-dot" }, skipped ? "–" : String(i + 1)), h("span", { class: "st-name" }, st.short)));
-    }));
+    clear(pipe, STEPS.map((st, i) => h("li", null, h("button", { type: "button", class: `st-node${i === step ? " active" : ""}${i < step ? " done" : ""}`,
+      "aria-current": i === step ? "step" : "false", onclick: () => go(i) },
+      h("span", { class: "st-dot" }, String(i + 1)), h("span", { class: "st-name" }, st.short)))));
     pipe.style.setProperty("--p", String(step / (STEPS.length - 1)));
     const st = STEPS[step];
-    const skipNote = !held && (st.id === "hold" || st.id === "merge")
-      ? h("p", { class: "note warn" }, "Skipped for this cut: the first part is a finished clause, so it is translated at once. Pick an amber gap in “Where it cuts” to see a hold.") : null;
     clear(copy,
       h("p", { class: "eyebrow" }, `Step ${step + 1} of ${STEPS.length}`),
       h("h3", null, st.title), h("p", null, st.text),
       h("p", { class: "st-why" }, h("b", null, "Why it matters: "), st.why),
-      skipNote,
       h("p", { class: "note" }, "In the code: ", h("code", null, st.code)));
     clear(visual, VISUALS[st.id](ctx));
     back.disabled = step === 0;
@@ -94,95 +87,54 @@ export function mountStory(root, api) {
 /* ---------- the pictures ---------- */
 const box = (cls, label, text) => h("div", { class: `slice ${cls}` }, h("small", null, label), text);
 
-function hashOf(text) {
-  let x = 2166136261;
-  for (const c of text) x = Math.imul(x ^ c.codePointAt(0), 16777619);
-  return x >>> 0;
-}
-
-function hearVisual({ ex, cut }) {
-  const words = ex.text.split(/\s+/);
-  const k = cut.after;
-  const rng = mulberry32(hashOf(ex.text));
-  const bars = [];
-  words.forEach((w, i) => {
-    const n = Math.max(3, Math.min(11, Math.round(Array.from(w).length * 1.1)));
-    for (let j = 0; j < n; j++) bars.push({ h: 10 + Math.round(rng() * 40), slice: i < k ? "a" : "b" });
-    if (i === k - 1) for (let j = 0; j < 7; j++) bars.push({ h: 3, slice: "pause" });
-    else if (i < words.length - 1) bars.push({ h: 4, slice: i < k ? "a" : "b" });
-  });
-  const W = 560, H = 120, mid = 52;
-  const bw = Math.min(5, (W - 24) / bars.length);
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "wave",
-    "aria-label": `Illustration of speech: slice A is “${cut.first}”, then a pause, then slice B is “${cut.rest}”.` });
-  const firstPause = bars.findIndex((b) => b.slice === "pause");
-  bars.forEach((b, i) => svg.append(s("rect", { class: `bar-${b.slice}`, x: 12 + i * bw, y: mid - b.h / 2, width: Math.max(1, bw - 1.2), height: b.h, rx: 1 })));
-  const aEnd = firstPause >= 0 ? firstPause : bars.length;
-  const pauseEnd = firstPause >= 0 ? firstPause + 7 : bars.length;
-  svg.append(s("text", { class: "lbl a", x: 12 + (aEnd * bw) / 2, y: 104, "text-anchor": "middle" }, "slice A"));
-  if (firstPause >= 0) {
-    svg.append(s("line", { class: "cutline", x1: 12 + (firstPause + 3.5) * bw, x2: 12 + (firstPause + 3.5) * bw, y1: 8, y2: 92 }));
-    svg.append(s("text", { class: "lbl", x: 12 + (firstPause + 3.5) * bw, y: 14, "text-anchor": "middle" }, "pause → cut"));
-    svg.append(s("text", { class: "lbl b", x: 12 + ((pauseEnd + bars.length) * bw) / 2, y: 104, "text-anchor": "middle" }, "slice B"));
-  }
-  return h("div", null, svg, h("p", { class: "note" }, "Illustration: bar heights are not real audio. The cut position is the one you selected."));
-}
-
-function transcribeVisual({ cut }) {
+function textVisual({ ex, cut }) {
   return h("div", { class: "st-flow" },
-    box("a", "Slice A · audio → speech-to-text", cut.first),
-    h("div", { class: "st-arrow", "aria-hidden": "true" }, "…and a moment later"),
-    box("b dim", "Slice B · the speaker is still talking", cut.rest));
+    box("a", `The text, in ${LANG_NAME[ex.lang]}`, cut.first),
+    h("div", { class: "st-arrow", "aria-hidden": "true" }, "…and, later"),
+    box("b dim", "What the speaker says next (the module does not have it yet)", cut.rest));
 }
 
-function analyseVisual({ ex, cut, rules }) {
-  const l = ladder(cut.lists, cut.parse, ex.lang);
+function wordsVisual({ ex, cut, rules }) {
   const a = rules.analyse(cut.first, ex.lang);
   const last = a.tokens.filter((t) => t.pos !== "PUNCT").at(-1);
+  return h("div", null,
+    h("p", { class: "note" }, "The text so far, as tokens, with the last word marked:"),
+    h("div", { class: "chips" }, a.tokens.map((t) => chip(t, { sub: t === last ? "last word" : t.pos === "X" || t.pos === "PUNCT" ? "" : tagName(t.pos) }))),
+    h("p", { class: "note" }, ex.lang === "en"
+      ? "Shown with the rule layer’s labels (closed-class words only). The real English pipeline, spaCy, labels every word; the next section shows its full output."
+      : "Words the rule layer does not know stay unlabelled."));
+}
+
+function parseVisual({ ex, cut, views }) {
+  if (!cut.tree) return views.parseFragmentView(ex, cut);
+  const r = parseChecks(cut.tree);
+  return h("div", null, views.parseFragmentView(ex, cut),
+    h("p", { class: "verdict-line" }, "The parse on its own says: ", r.done
+      ? h("span", { class: "verdict send" }, "✓ Finished") : h("span", { class: "verdict hold" }, "⏸ Unfinished"),
+    " ", h("span", { class: "note" }, plainReason(r.why))),
+    h("p", { class: "note" }, "The section “The parse” below shows all five checks for any stopping point."));
+}
+
+function verdictVisual({ ex, cut }) {
+  const l = ladder(cut.lists, cut.parse, ex.lang);
   const icon = { hold: "⏸", send: "✓", no: "·", skipped: "–", unavailable: "n/a" };
   return h("div", null,
-    h("p", { class: "note" }, "What was said before the pause, with the last word marked:"),
-    h("div", { class: "chips" }, a.tokens.map((t) => h("span", { class: "chip" + (t === last ? " lastword" : "") + (t.pos === "X" || t.pos === "PUNCT" ? "" : " pos-func"), title: t.pos },
-      h("b", null, t.text), h("small", null, t === last ? "last word" : t.pos === "X" || t.pos === "PUNCT" ? "" : tagName(t.pos))))),
+    h("p", { class: "note" }, "The module’s checks, in order:"),
     h("ol", { class: "ladder" }, l.rows.map((r) => h("li", { class: `rung ${r.outcome}` },
       h("span", { class: "rung-i", "aria-hidden": "true" }, icon[r.outcome]),
       h("span", null, h("b", null, r.q), r.detail && h("span", { class: "note" }, " ", r.detail))))),
     h("p", { class: "verdict-line" }, l.decision === "hold"
-      ? h("span", { class: "verdict hold" }, "⏸ Hold it")
-      : h("span", { class: "verdict send" }, "✓ Send it on"),
+      ? h("span", { class: "verdict hold" }, "⏸ Unfinished")
+      : h("span", { class: "verdict send" }, "✓ Finished"),
     " ", h("span", { class: "note" }, plainReason((ex.lang === "en" ? cut.parse : cut.lists)[1]))));
 }
 
-function holdVisual({ cut, held, hold }) {
-  if (!held) return h("div", { class: "st-flow" }, box("ab", "Not held", cut.first), h("p", { class: "note" }, "A finished clause goes straight to translation."));
-  const R = 38, C = 2 * Math.PI * R;
-  const ring = s("svg", { viewBox: "0 0 100 100", class: "ring", role: "img", "aria-label": `Countdown ring: up to ${hold} seconds` },
-    s("circle", { cx: 50, cy: 50, r: R, class: "ring-bg" }),
-    s("circle", { cx: 50, cy: 50, r: R, class: "ring-fg", "stroke-dasharray": C, style: `--len:${C}` }),
-    s("text", { x: 50, y: 48, "text-anchor": "middle", class: "ring-n" }, String(hold)),
-    s("text", { x: 50, y: 64, "text-anchor": "middle", class: "ring-u" }, "s max"));
-  return h("div", { class: "st-hold" }, ring,
-    h("div", null, box("a", "Waiting room", cut.first),
-      h("ul", { class: "st-list" },
-        h("li", null, "The wait counts from when the audio arrived, not from when its text came back."),
-        h("li", null, "It never ends while the next slice is still being transcribed."),
-        h("li", null, "If the speaker really stopped, it is sent as it is after the limit."))));
+function termsVisual({ ex, views }) {
+  return h("div", null, h("p", { class: "note" }, "The whole sentence:"), views.termsView(ex, views.analysisOf(ex)));
 }
 
-function mergeVisual({ ex, cut, held }) {
-  if (!held) return h("p", { class: "unavailable" }, "Nothing to join: the first part was finished and has already been sent.");
-  return h("div", { class: "st-merge" },
-    box("a", "Held", cut.first), h("span", { class: "st-op", "aria-hidden": "true" }, "+"),
-    box("b", "Next slice", cut.rest), h("span", { class: "st-op", "aria-hidden": "true" }, "="),
-    box("ab joined", "One clause", ex.text));
+function namesVisual({ ex, views }) {
+  return h("div", null, h("p", { class: "note" }, "The whole sentence:"), views.namesView(ex, views.analysisOf(ex)));
 }
 
-function translateVisual({ ex, cut, held }) {
-  const text = held ? ex.text : cut.first;
-  return h("div", null,
-    box("ab", held ? "Whole clause" : "Finished first part", text),
-    h("div", { class: "st-fan", "aria-label": "Target languages" }, TARGETS.map(([code, name]) => h("span", { class: "st-lang" }, h("b", null, code), name))),
-    h("p", { class: "note" }, "One request per language, each with the full clause. The “A real example” section below shows a real Indonesian result."));
-}
-
-const VISUALS = { hear: hearVisual, transcribe: transcribeVisual, analyse: analyseVisual, hold: holdVisual, merge: mergeVisual, translate: translateVisual };
+const VISUALS = { text: textVisual, words: wordsVisual, parse: parseVisual, verdict: verdictVisual, terms: termsVisual, names: namesVisual };

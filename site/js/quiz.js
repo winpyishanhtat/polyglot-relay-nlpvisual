@@ -1,4 +1,4 @@
-// "Think like the detector": eight real cut points; the visitor guesses hold or send, then sees the system's real
+// "Think like the detector": eight real stopping points; the visitor guesses finished or unfinished, then sees the system's real
 // verdict and the reason in plain words. Rounds come from quiz-model.js.
 import { h, clear } from "./dom.js";
 import { buildRounds, score, verdictLine } from "./quiz-model.js";
@@ -46,14 +46,14 @@ export function mountQuiz(root, gallery) {
       dots(),
       h("div", { class: "qz-card" },
         h("p", { class: "note" }, `Round ${i + 1} of ${rounds.length} · ${LANG[r.lang]}. A speaker says…`),
-        h("p", { class: "qz-said" }, "“", r.first, "”", h("span", { class: "qz-pause" }, " … ⏸ pause")),
-        h("p", null, "The microphone cuts here. Would the detector ", h("b", null, "hold"), " this text and wait for more, or ", h("b", null, "send it on"), " to translation?"),
-        h("div", { class: "qz-choices" }, choice("⏸ Hold it", true, "the clause is unfinished"), choice("✓ Send it on", false, "it could be complete"))),
+        h("p", { class: "qz-said" }, "“", r.first, "”", h("span", { class: "qz-pause" }, " … ⏸ the text stops")),
+        h("p", null, "Does the detector judge this clause ", h("b", null, "unfinished"), " (more is still to come) or ", h("b", null, "finished"), "?"),
+        h("div", { class: "qz-choices" }, choice("⏸ Unfinished", true, "the rest is still to come"), choice("✓ Finished", false, "it could be complete"))),
       done && h("div", { class: `qz-result ${right ? "right" : "wrong"}`, role: "status" },
         h("p", null, h("b", null, right ? "✓ You matched the detector. " : "✗ Not what the detector did. "),
-          "It ", h("b", null, r.held ? "holds" : "sends on"), " this."),
+          "It judges this ", h("b", null, r.held ? "unfinished" : "finished"), "."),
         h("p", null, plainReason(r.reason)),
-        h("p", { class: "note" }, "The speaker carried on: “", r.rest, "”"),
+        h("p", { class: "note" }, "What the speaker said next: “", r.rest, "”"),
         h("button", { type: "button", class: "btn primary qz-next", onclick: () => { i++; draw(); } }, i === rounds.length - 1 ? "See my score" : "Next round →")));
   }
 

@@ -1,7 +1,7 @@
-// "Think like the detector": rounds are real cut points of the example sentences, with the system's real verdict.
+// "Think like the detector": rounds are real stopping points of the example sentences, with the system's real verdict.
 // Pure functions (seeded, so tests are repeatable); quiz.js draws them.
 
-const LANGS = ["en", "id", "ms", "vi", "tl"];   // the languages the system can hold
+const LANGS = ["en", "id", "ms", "vi", "tl"];   // the languages the system can judge unfinished
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -23,7 +23,7 @@ function shuffle(list, rng) {
   return a;
 }
 
-/** `n` rounds, half of them cuts the system holds and half it sends on, in random order. */
+/** `n` rounds, half of them stopping points the system judges unfinished and half finished, in random order. */
 export function buildRounds(gallery, seed, n = 8) {
   const rng = mulberry32(seed);
   const pools = { hold: [], send: [] };

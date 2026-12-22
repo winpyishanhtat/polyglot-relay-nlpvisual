@@ -98,7 +98,7 @@ export function createRules(lexicon) {
     return [...seen.keys()].slice(0, limit);
   }
 
-  /** For every place a microphone could cut `text`, the verdict on the part before the cut. */
+  /** For every place `text` could stop, the verdict on the part before that point. */
   function cutMap(text, lang) {
     const words = pieces(text);
     const cuts = [];

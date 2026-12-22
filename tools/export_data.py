@@ -6,10 +6,13 @@ Run it with a Python that has spaCy and en_core_web_sm installed (the real parse
 from there). It imports the relay's own `linguistics.py` and writes:
 
   site/data/lexicon.json   the closed-class words, stop words and language groups the rule layer uses
-  site/data/gallery.json   the example sentences: a full analysis of each, and for every possible cut point the
-                           verdict "is the first part a finished clause?" - with the word lists alone and with
-                           the dependency parse
-  site/data/results.json   the measured results from eval/syntax_eval.py (condensed)
+  site/data/gallery.json   the example sentences: the analysis of each (tokens with tags, lemmas, stop words and
+                           dependencies; entities; key terms), and for every possible cut point the verdict
+                           "is the first part a finished clause?" - with the word lists alone and with the
+                           dependency parse; for English also the parse of that first part and what the parse
+                           alone says about it. Only what the system actually uses is exported: spaCy also computes
+                           noun chunks and grammatical features, but nothing reads them, so they are left out.
+  site/data/results.json   the measured completeness results from eval/syntax_eval.py (condensed)
   tests/golden.json        what the Python rule layer answers for a few hundred fragments; the JavaScript port
                            is tested against it
 
@@ -31,17 +34,17 @@ EXAMPLES = [
     ("opening", "en", "Maria Lopez will open the conference in Yangon on Monday morning.",
      "Names and dates: a person, a city and a day are found as entities."),
     ("museums", "en", "The engineers visited two museums and met the mayor of Mandalay.",
-     "Plural nouns and a past-tense verb: lemmas and morphology."),
+     "Plural nouns and a past-tense verb: \"museums\" and \"visited\" reduce to the lemmas \"museum\" and \"visit\"."),
     ("chairs", "en", "We don't have enough chairs, so please bring your own.",
      "Contractions: the parser splits \"don't\" into \"do\" + \"n't\"; the rule layer keeps it as one word."),
     ("train", "en", "If you want to catch the early train, you should leave before sunrise.",
      "A subordinate clause: cut after \"train\" and the speaker has said only the \"if\" half."),
     ("relative", "en", "The report that the committee published last week was criticised by several researchers.",
      "A relative clause nested inside the subject."),
-    ("seconds", "en", "She told us that the translated captions appear within two seconds.",
+    ("library", "en", "She told us that the new library will open within two weeks.",
      "A clause that is the object of \"told\"."),
     ("thanks", "en", "Thank you all for coming to the University of Information Technology today.",
-     "A long organisation name is one entity, and a noun phrase."),
+     "A long organisation name is found as one entity."),
     ("station", "en", "We will meet at the old station near the market tomorrow morning.",
      "The cut after \"at\" or \"the\" is the textbook mid-clause pause."),
     ("fleurs", "en", "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 years.",
@@ -116,6 +119,28 @@ def verdicts(linguistics, text: str, lang: str) -> dict:
     return {"lists": list(lists), "parse": list(parse)}
 
 
+def parse_of(linguistics, text: str, lang: str) -> dict:
+    """English only: the dependency parse of a fragment, and what the parse ALONE says about it (the word lists are
+    not consulted). Each token is [text, tag, relation, head index, is punctuation]."""
+    nlp = linguistics.pipeline(lang)
+    if nlp is None:
+        return {}
+    with linguistics._PIPELINE_LOCK:
+        doc = nlp(text[:2000])
+    assert not any(t.is_space for t in doc), "the head indices below assume no whitespace tokens"
+    done, why = linguistics._parse_verdict(doc, [])
+    return {"tree": [[t.text, t.pos_, t.dep_, t.head.i, int(t.is_punct)] for t in doc], "parseOnly": [done, why]}
+
+
+def used_by_the_system(analysis) -> dict:
+    """The analysis without noun chunks and grammatical features: they are computed but nothing reads them."""
+    data = analysis.as_dict()
+    data.pop("chunks", None)
+    for token in data["tokens"]:
+        token.pop("morph", None)
+    return data
+
+
 def gallery(linguistics) -> list[dict]:
     out = []
     for key, lang, sentence, note in EXAMPLES:
@@ -124,9 +149,10 @@ def gallery(linguistics) -> list[dict]:
         cuts = []
         for k in range(1, len(words)):
             first = " ".join(words[:k])
-            cuts.append({"after": k, "first": first, "rest": " ".join(words[k:]), **verdicts(linguistics, first, lang)})
+            cuts.append({"after": k, "first": first, "rest": " ".join(words[k:]), **verdicts(linguistics, first, lang),
+                         **(parse_of(linguistics, first, lang) if analysis.backend == "spacy" else {})})
         out.append({"id": key, "lang": lang, "text": sentence, "note": note, "backend": analysis.backend,
-                    "analysis": analysis.as_dict(), "keywords": linguistics.keywords(analysis), "cuts": cuts,
+                    "analysis": used_by_the_system(analysis), "keywords": linguistics.keywords(analysis), "cuts": cuts,
                     "source": "FLEURS (CC-BY-4.0)" if key == "fleurs" else "written for this site"})
     return out
 
@@ -167,7 +193,6 @@ def golden(linguistics) -> list[dict]:
 
 def results(relay: pathlib.Path) -> dict:
     completeness = json.loads((relay / "results" / "syntax_completeness.json").read_text(encoding="utf-8"))
-    mt = json.loads((relay / "results" / "syntax_mt.json").read_text(encoding="utf-8"))
     return {
         "split": completeness["split"],
         "completeness": {lang: {"sentences": row["sentences"],
@@ -177,10 +202,6 @@ def results(relay: pathlib.Path) -> dict:
                                               for name, d in row["detectors"].items()},
                                 "falseAlarmWithPunctuation": row["false_alarm_percent_with_final_punctuation"]}
                          for lang, row in completeness["languages"].items()},
-        "mt": {"engine": mt["engine"], "sentences": mt["sentences"], "heldPercent": mt["held_percent"],
-               "targets": {t: {"sentences": r["sentences"], "chrf": r["chrf"], "difference": r["chrf_difference_95ci"],
-                               "heldCuts": r["held_cuts_hold_parse"]}
-                           for t, r in mt["targets"].items()}},
     }
 
 

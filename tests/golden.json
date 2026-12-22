@@ -609,19 +609,20 @@
  },
  {
   "lang": "en",
-  "text": "She told us that the translated captions appear within two seconds.",
+  "text": "She told us that the new library will open within two weeks.",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated",
-   "captions",
-   "appear",
+   "new",
+   "library",
+   "will",
+   "open",
    "within",
    "two",
-   "seconds",
+   "weeks",
    "."
   ],
   "complete": true,
@@ -663,61 +664,68 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ],
    [
-    "captions",
+    "library",
     "X",
     false,
-    32,
-    40
+    25,
+    32
    ],
    [
-    "appear",
+    "will",
+    "AUX",
+    true,
+    33,
+    37
+   ],
+   [
+    "open",
     "X",
     false,
-    41,
-    47
+    38,
+    42
    ],
    [
     "within",
     "ADP",
     true,
-    48,
-    54
+    43,
+    49
    ],
    [
     "two",
     "X",
     true,
-    55,
-    58
+    50,
+    53
    ],
    [
-    "seconds",
+    "weeks",
     "X",
     false,
-    59,
-    66
+    54,
+    59
    ],
    [
     ".",
     "PUNCT",
     false,
-    66,
-    67
+    59,
+    60
    ]
   ],
   "keywords": [
    "told",
-   "translated",
-   "captions",
-   "appear",
-   "seconds"
+   "new",
+   "library",
+   "open",
+   "weeks"
   ]
  },
  {
@@ -5290,14 +5298,14 @@
  },
  {
   "lang": "en",
-  "text": "She told us that the translated",
+  "text": "She told us that the new",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated"
+   "new"
   ],
   "complete": true,
   "reason": "no sign of an unfinished clause",
@@ -5338,29 +5346,29 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ]
   ],
   "keywords": [
    "told",
-   "translated"
+   "new"
   ]
  },
  {
   "lang": "en",
-  "text": "She told us that the translated captions",
+  "text": "She told us that the new library",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated",
-   "captions"
+   "new",
+   "library"
   ],
   "complete": true,
   "reason": "no sign of an unfinished clause",
@@ -5401,38 +5409,118 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ],
    [
-    "captions",
+    "library",
     "X",
     false,
-    32,
-    40
+    25,
+    32
    ]
   ],
   "keywords": [
    "told",
-   "translated",
-   "captions"
+   "new",
+   "library"
   ]
  },
  {
   "lang": "en",
-  "text": "She told us that the translated captions appear",
+  "text": "She told us that the new library will",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated",
-   "captions",
-   "appear"
+   "new",
+   "library",
+   "will"
+  ],
+  "complete": false,
+  "reason": "ends with the AUX 'will'",
+  "analysis": [
+   [
+    "She",
+    "X",
+    true,
+    0,
+    3
+   ],
+   [
+    "told",
+    "X",
+    false,
+    4,
+    8
+   ],
+   [
+    "us",
+    "X",
+    true,
+    9,
+    11
+   ],
+   [
+    "that",
+    "X",
+    true,
+    12,
+    16
+   ],
+   [
+    "the",
+    "DET",
+    true,
+    17,
+    20
+   ],
+   [
+    "new",
+    "X",
+    false,
+    21,
+    24
+   ],
+   [
+    "library",
+    "X",
+    false,
+    25,
+    32
+   ],
+   [
+    "will",
+    "AUX",
+    true,
+    33,
+    37
+   ]
+  ],
+  "keywords": [
+   "told",
+   "new",
+   "library"
+  ]
+ },
+ {
+  "lang": "en",
+  "text": "She told us that the new library will open",
+  "tokens": [
+   "She",
+   "told",
+   "us",
+   "that",
+   "the",
+   "new",
+   "library",
+   "will",
+   "open"
   ],
   "complete": true,
   "reason": "no sign of an unfinished clause",
@@ -5473,46 +5561,54 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ],
    [
-    "captions",
+    "library",
     "X",
     false,
-    32,
-    40
+    25,
+    32
    ],
    [
-    "appear",
+    "will",
+    "AUX",
+    true,
+    33,
+    37
+   ],
+   [
+    "open",
     "X",
     false,
-    41,
-    47
+    38,
+    42
    ]
   ],
   "keywords": [
    "told",
-   "translated",
-   "captions",
-   "appear"
+   "new",
+   "library",
+   "open"
   ]
  },
  {
   "lang": "en",
-  "text": "She told us that the translated captions appear within",
+  "text": "She told us that the new library will open within",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated",
-   "captions",
-   "appear",
+   "new",
+   "library",
+   "will",
+   "open",
    "within"
   ],
   "complete": false,
@@ -5554,53 +5650,61 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ],
    [
-    "captions",
+    "library",
     "X",
     false,
-    32,
-    40
+    25,
+    32
    ],
    [
-    "appear",
+    "will",
+    "AUX",
+    true,
+    33,
+    37
+   ],
+   [
+    "open",
     "X",
     false,
-    41,
-    47
+    38,
+    42
    ],
    [
     "within",
     "ADP",
     true,
-    48,
-    54
+    43,
+    49
    ]
   ],
   "keywords": [
    "told",
-   "translated",
-   "captions",
-   "appear"
+   "new",
+   "library",
+   "open"
   ]
  },
  {
   "lang": "en",
-  "text": "She told us that the translated captions appear within two",
+  "text": "She told us that the new library will open within two",
   "tokens": [
    "She",
    "told",
    "us",
    "that",
    "the",
-   "translated",
-   "captions",
-   "appear",
+   "new",
+   "library",
+   "will",
+   "open",
    "within",
    "two"
   ],
@@ -5643,46 +5747,53 @@
     20
    ],
    [
-    "translated",
+    "new",
     "X",
     false,
     21,
-    31
+    24
    ],
    [
-    "captions",
+    "library",
     "X",
     false,
-    32,
-    40
+    25,
+    32
    ],
    [
-    "appear",
+    "will",
+    "AUX",
+    true,
+    33,
+    37
+   ],
+   [
+    "open",
     "X",
     false,
-    41,
-    47
+    38,
+    42
    ],
    [
     "within",
     "ADP",
     true,
-    48,
-    54
+    43,
+    49
    ],
    [
     "two",
     "X",
     true,
-    55,
-    58
+    50,
+    53
    ]
   ],
   "keywords": [
    "told",
-   "translated",
-   "captions",
-   "appear"
+   "new",
+   "library",
+   "open"
   ]
  },
  {

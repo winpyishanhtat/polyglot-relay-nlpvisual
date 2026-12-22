@@ -13,7 +13,6 @@
      "text": "Maria",
      "lemma": "Maria",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "compound",
      "head": 1,
      "stop": false,
@@ -24,7 +23,6 @@
      "text": "Lopez",
      "lemma": "Lopez",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "nsubj",
      "head": 3,
      "stop": false,
@@ -35,7 +33,6 @@
      "text": "will",
      "lemma": "will",
      "pos": "AUX",
-     "morph": "VerbForm=Fin",
      "dep": "aux",
      "head": 3,
      "stop": true,
@@ -46,7 +43,6 @@
      "text": "open",
      "lemma": "open",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ROOT",
      "head": 3,
      "stop": false,
@@ -57,7 +53,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 5,
      "stop": true,
@@ -68,7 +63,6 @@
      "text": "conference",
      "lemma": "conference",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "dobj",
      "head": 3,
      "stop": false,
@@ -79,7 +73,6 @@
      "text": "in",
      "lemma": "in",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 5,
      "stop": true,
@@ -90,7 +83,6 @@
      "text": "Yangon",
      "lemma": "Yangon",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 6,
      "stop": false,
@@ -101,7 +93,6 @@
      "text": "on",
      "lemma": "on",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 3,
      "stop": true,
@@ -112,7 +103,6 @@
      "text": "Monday",
      "lemma": "Monday",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "compound",
      "head": 10,
      "stop": false,
@@ -123,7 +113,6 @@
      "text": "morning",
      "lemma": "morning",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 8,
      "stop": false,
@@ -134,38 +123,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 3,
      "stop": false,
      "start": 64,
      "end": 65
-    }
-   ],
-   "chunks": [
-    {
-     "text": "Maria Lopez",
-     "label": "NP",
-     "start": 0,
-     "end": 11
-    },
-    {
-     "text": "the conference",
-     "label": "NP",
-     "start": 22,
-     "end": 36
-    },
-    {
-     "text": "Yangon",
-     "label": "NP",
-     "start": 40,
-     "end": 46
-    },
-    {
-     "text": "Monday morning",
-     "label": "NP",
-     "start": 50,
-     "end": 64
     }
    ],
    "entities": [
@@ -218,6 +180,19 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -229,6 +204,26 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -244,6 +239,33 @@
     "parse": [
      false,
      "ends with the AUX 'will'"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "ROOT",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -255,6 +277,40 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -270,6 +326,47 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "dobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -281,6 +378,54 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "conference",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -296,6 +441,61 @@
     "parse": [
      false,
      "ends with the ADP 'in'"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "conference",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'in' has no object yet"
     ]
    },
    {
@@ -307,6 +507,68 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "conference",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      5,
+      0
+     ],
+     [
+      "Yangon",
+      "PROPN",
+      "pobj",
+      6,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -322,6 +584,75 @@
     "parse": [
      false,
      "ends with the ADP 'on'"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "conference",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      5,
+      0
+     ],
+     [
+      "Yangon",
+      "PROPN",
+      "pobj",
+      6,
+      0
+     ],
+     [
+      "on",
+      "ADP",
+      "prep",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'on' has no object yet"
     ]
    },
    {
@@ -335,6 +666,82 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Maria",
+      "PROPN",
+      "compound",
+      1,
+      0
+     ],
+     [
+      "Lopez",
+      "PROPN",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "conference",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      5,
+      0
+     ],
+     [
+      "Yangon",
+      "PROPN",
+      "pobj",
+      6,
+      0
+     ],
+     [
+      "on",
+      "ADP",
+      "prep",
+      3,
+      0
+     ],
+     [
+      "Monday",
+      "PROPN",
+      "pobj",
+      8,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    }
   ],
@@ -344,7 +751,7 @@
   "id": "museums",
   "lang": "en",
   "text": "The engineers visited two museums and met the mayor of Mandalay.",
-  "note": "Plural nouns and a past-tense verb: lemmas and morphology.",
+  "note": "Plural nouns and a past-tense verb: \"museums\" and \"visited\" reduce to the lemmas \"museum\" and \"visit\".",
   "backend": "spacy",
   "analysis": {
    "lang": "en",
@@ -354,7 +761,6 @@
      "text": "The",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 1,
      "stop": true,
@@ -365,7 +771,6 @@
      "text": "engineers",
      "lemma": "engineer",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "nsubj",
      "head": 2,
      "stop": false,
@@ -376,7 +781,6 @@
      "text": "visited",
      "lemma": "visit",
      "pos": "VERB",
-     "morph": "Tense=Past|VerbForm=Fin",
      "dep": "ROOT",
      "head": 2,
      "stop": false,
@@ -387,7 +791,6 @@
      "text": "two",
      "lemma": "two",
      "pos": "NUM",
-     "morph": "NumType=Card",
      "dep": "nummod",
      "head": 4,
      "stop": true,
@@ -398,7 +801,6 @@
      "text": "museums",
      "lemma": "museum",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "dobj",
      "head": 2,
      "stop": false,
@@ -409,7 +811,6 @@
      "text": "and",
      "lemma": "and",
      "pos": "CCONJ",
-     "morph": "ConjType=Cmp",
      "dep": "cc",
      "head": 2,
      "stop": true,
@@ -420,7 +821,6 @@
      "text": "met",
      "lemma": "meet",
      "pos": "VERB",
-     "morph": "Tense=Past|VerbForm=Fin",
      "dep": "conj",
      "head": 2,
      "stop": false,
@@ -431,7 +831,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 8,
      "stop": true,
@@ -442,7 +841,6 @@
      "text": "mayor",
      "lemma": "mayor",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "dobj",
      "head": 6,
      "stop": false,
@@ -453,7 +851,6 @@
      "text": "of",
      "lemma": "of",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 8,
      "stop": true,
@@ -464,7 +861,6 @@
      "text": "Mandalay",
      "lemma": "Mandalay",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 9,
      "stop": false,
@@ -475,38 +871,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 2,
      "stop": false,
      "start": 63,
      "end": 64
-    }
-   ],
-   "chunks": [
-    {
-     "text": "The engineers",
-     "label": "NP",
-     "start": 0,
-     "end": 13
-    },
-    {
-     "text": "two museums",
-     "label": "NP",
-     "start": 22,
-     "end": 33
-    },
-    {
-     "text": "the mayor",
-     "label": "NP",
-     "start": 42,
-     "end": 51
-    },
-    {
-     "text": "Mandalay",
-     "label": "NP",
-     "start": 55,
-     "end": 63
     }
    ],
    "entities": [
@@ -546,6 +915,19 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "The",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -557,6 +939,26 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -572,6 +974,33 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -583,6 +1012,40 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "dobj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -598,6 +1061,47 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -609,6 +1113,54 @@
      "ends with the CCONJ 'and'"
     ],
     "parse": [
+     false,
+     "ends with the CCONJ 'and'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ],
+     [
+      "and",
+      "CCONJ",
+      "cc",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      false,
      "ends with the CCONJ 'and'"
     ]
@@ -624,6 +1176,61 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ],
+     [
+      "and",
+      "CCONJ",
+      "cc",
+      2,
+      0
+     ],
+     [
+      "met",
+      "VERB",
+      "conj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -637,6 +1244,68 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ],
+     [
+      "and",
+      "CCONJ",
+      "cc",
+      2,
+      0
+     ],
+     [
+      "met",
+      "VERB",
+      "conj",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "dobj",
+      6,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -648,6 +1317,75 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ],
+     [
+      "and",
+      "CCONJ",
+      "cc",
+      2,
+      0
+     ],
+     [
+      "met",
+      "VERB",
+      "conj",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      8,
+      0
+     ],
+     [
+      "mayor",
+      "NOUN",
+      "dobj",
+      6,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -663,6 +1401,82 @@
     "parse": [
      false,
      "ends with the ADP 'of'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "engineers",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "visited",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "nummod",
+      4,
+      0
+     ],
+     [
+      "museums",
+      "NOUN",
+      "dobj",
+      2,
+      0
+     ],
+     [
+      "and",
+      "CCONJ",
+      "cc",
+      2,
+      0
+     ],
+     [
+      "met",
+      "VERB",
+      "conj",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      8,
+      0
+     ],
+     [
+      "mayor",
+      "NOUN",
+      "dobj",
+      6,
+      0
+     ],
+     [
+      "of",
+      "ADP",
+      "prep",
+      8,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'of' has no object yet"
     ]
    }
   ],
@@ -682,7 +1496,6 @@
      "text": "We",
      "lemma": "we",
      "pos": "PRON",
-     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs",
      "dep": "nsubj",
      "head": 3,
      "stop": true,
@@ -693,7 +1506,6 @@
      "text": "do",
      "lemma": "do",
      "pos": "AUX",
-     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin",
      "dep": "aux",
      "head": 3,
      "stop": true,
@@ -704,7 +1516,6 @@
      "text": "n't",
      "lemma": "not",
      "pos": "PART",
-     "morph": "Polarity=Neg",
      "dep": "neg",
      "head": 3,
      "stop": true,
@@ -715,7 +1526,6 @@
      "text": "have",
      "lemma": "have",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ccomp",
      "head": 9,
      "stop": true,
@@ -726,7 +1536,6 @@
      "text": "enough",
      "lemma": "enough",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 5,
      "stop": true,
@@ -737,7 +1546,6 @@
      "text": "chairs",
      "lemma": "chair",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "dobj",
      "head": 3,
      "stop": false,
@@ -748,7 +1556,6 @@
      "text": ",",
      "lemma": ",",
      "pos": "PUNCT",
-     "morph": "PunctType=Comm",
      "dep": "punct",
      "head": 9,
      "stop": false,
@@ -759,7 +1566,6 @@
      "text": "so",
      "lemma": "so",
      "pos": "ADV",
-     "morph": "",
      "dep": "advmod",
      "head": 9,
      "stop": true,
@@ -770,7 +1576,6 @@
      "text": "please",
      "lemma": "please",
      "pos": "INTJ",
-     "morph": "",
      "dep": "intj",
      "head": 9,
      "stop": true,
@@ -781,7 +1586,6 @@
      "text": "bring",
      "lemma": "bring",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ROOT",
      "head": 9,
      "stop": false,
@@ -792,7 +1596,6 @@
      "text": "your",
      "lemma": "your",
      "pos": "PRON",
-     "morph": "Person=2|Poss=Yes|PronType=Prs",
      "dep": "poss",
      "head": 11,
      "stop": true,
@@ -803,7 +1606,6 @@
      "text": "own",
      "lemma": "own",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "dobj",
      "head": 9,
      "stop": true,
@@ -814,26 +1616,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 9,
      "stop": false,
      "start": 53,
      "end": 54
-    }
-   ],
-   "chunks": [
-    {
-     "text": "We",
-     "label": "NP",
-     "start": 0,
-     "end": 2
-    },
-    {
-     "text": "enough chairs",
-     "label": "NP",
-     "start": 14,
-     "end": 27
     }
    ],
    "entities": [],
@@ -856,6 +1643,19 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -867,6 +1667,33 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "do",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -882,6 +1709,40 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -893,6 +1754,47 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "dobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -908,6 +1810,61 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "chairs",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      3,
+      1
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -919,6 +1876,68 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "chairs",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      3,
+      1
+     ],
+     [
+      "so",
+      "ADV",
+      "advmod",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -934,6 +1953,75 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ROOT",
+      3,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "chairs",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      3,
+      1
+     ],
+     [
+      "so",
+      "ADV",
+      "advmod",
+      3,
+      0
+     ],
+     [
+      "please",
+      "INTJ",
+      "intj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -945,6 +2033,82 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ccomp",
+      9,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "chairs",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "so",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      "please",
+      "INTJ",
+      "intj",
+      9,
+      0
+     ],
+     [
+      "bring",
+      "VERB",
+      "ROOT",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -960,6 +2124,89 @@
     "parse": [
      false,
      "ends with the DET 'your'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      3,
+      0
+     ],
+     [
+      "do",
+      "AUX",
+      "aux",
+      3,
+      0
+     ],
+     [
+      "n't",
+      "PART",
+      "neg",
+      3,
+      0
+     ],
+     [
+      "have",
+      "VERB",
+      "ccomp",
+      9,
+      0
+     ],
+     [
+      "enough",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "chairs",
+      "NOUN",
+      "dobj",
+      3,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "so",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      "please",
+      "INTJ",
+      "intj",
+      9,
+      0
+     ],
+     [
+      "bring",
+      "VERB",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "your",
+      "PRON",
+      "dobj",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    }
   ],
@@ -979,7 +2226,6 @@
      "text": "If",
      "lemma": "if",
      "pos": "SCONJ",
-     "morph": "",
      "dep": "mark",
      "head": 2,
      "stop": true,
@@ -990,7 +2236,6 @@
      "text": "you",
      "lemma": "you",
      "pos": "PRON",
-     "morph": "Case=Nom|Person=2|PronType=Prs",
      "dep": "nsubj",
      "head": 2,
      "stop": true,
@@ -1001,7 +2246,6 @@
      "text": "want",
      "lemma": "want",
      "pos": "VERB",
-     "morph": "Tense=Pres|VerbForm=Fin",
      "dep": "advcl",
      "head": 11,
      "stop": false,
@@ -1012,7 +2256,6 @@
      "text": "to",
      "lemma": "to",
      "pos": "PART",
-     "morph": "",
      "dep": "aux",
      "head": 4,
      "stop": true,
@@ -1023,7 +2266,6 @@
      "text": "catch",
      "lemma": "catch",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "xcomp",
      "head": 2,
      "stop": false,
@@ -1034,7 +2276,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 7,
      "stop": true,
@@ -1045,7 +2286,6 @@
      "text": "early",
      "lemma": "early",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 7,
      "stop": false,
@@ -1056,7 +2296,6 @@
      "text": "train",
      "lemma": "train",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "dobj",
      "head": 4,
      "stop": false,
@@ -1067,7 +2306,6 @@
      "text": ",",
      "lemma": ",",
      "pos": "PUNCT",
-     "morph": "PunctType=Comm",
      "dep": "punct",
      "head": 11,
      "stop": false,
@@ -1078,7 +2316,6 @@
      "text": "you",
      "lemma": "you",
      "pos": "PRON",
-     "morph": "Case=Nom|Person=2|PronType=Prs",
      "dep": "nsubj",
      "head": 11,
      "stop": true,
@@ -1089,7 +2326,6 @@
      "text": "should",
      "lemma": "should",
      "pos": "AUX",
-     "morph": "VerbForm=Fin",
      "dep": "aux",
      "head": 11,
      "stop": true,
@@ -1100,7 +2336,6 @@
      "text": "leave",
      "lemma": "leave",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ROOT",
      "head": 11,
      "stop": false,
@@ -1111,7 +2346,6 @@
      "text": "before",
      "lemma": "before",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 11,
      "stop": true,
@@ -1122,7 +2356,6 @@
      "text": "sunrise",
      "lemma": "sunrise",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 12,
      "stop": false,
@@ -1133,38 +2366,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 11,
      "stop": false,
      "start": 69,
      "end": 70
-    }
-   ],
-   "chunks": [
-    {
-     "text": "you",
-     "label": "NP",
-     "start": 3,
-     "end": 6
-    },
-    {
-     "text": "the early train",
-     "label": "NP",
-     "start": 21,
-     "end": 36
-    },
-    {
-     "text": "you",
-     "label": "NP",
-     "start": 38,
-     "end": 41
-    },
-    {
-     "text": "sunrise",
-     "label": "NP",
-     "start": 62,
-     "end": 69
     }
    ],
    "entities": [],
@@ -1191,6 +2397,19 @@
     "parse": [
      false,
      "ends with the SCONJ 'if'"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1202,6 +2421,26 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      1,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      false,
      "a subordinate clause with no main clause yet"
     ]
@@ -1217,6 +2456,33 @@
     "parse": [
      false,
      "a subordinate clause with no main clause yet"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "a subordinate clause with no main clause yet"
     ]
    },
    {
@@ -1230,6 +2496,40 @@
     "parse": [
      false,
      "ends with the ADP 'to'"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "advcl",
+      3,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "ROOT",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1241,6 +2541,47 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      false,
      "a subordinate clause with no main clause yet"
     ]
@@ -1256,6 +2597,54 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "dobj",
+      4,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "a subordinate clause with no main clause yet"
     ]
    },
    {
@@ -1267,6 +2656,61 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     false,
+     "a subordinate clause with no main clause yet"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "dobj",
+      4,
+      0
+     ]
+    ],
+    "parseOnly": [
      false,
      "a subordinate clause with no main clause yet"
     ]
@@ -1282,6 +2726,75 @@
     "parse": [
      false,
      "a subordinate clause with no main clause yet"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "train",
+      "NOUN",
+      "dobj",
+      4,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "a subordinate clause with no main clause yet"
     ]
    },
    {
@@ -1293,6 +2806,82 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "advcl",
+      9,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "train",
+      "NOUN",
+      "dobj",
+      4,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "you",
+      "PRON",
+      "ROOT",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1308,6 +2897,89 @@
     "parse": [
      false,
      "ends with the AUX 'should'"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "advcl",
+      10,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "train",
+      "NOUN",
+      "dobj",
+      4,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      10,
+      1
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      10,
+      0
+     ],
+     [
+      "should",
+      "AUX",
+      "ROOT",
+      10,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1319,6 +2991,96 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "advcl",
+      11,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "train",
+      "NOUN",
+      "dobj",
+      4,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      11,
+      1
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      11,
+      0
+     ],
+     [
+      "should",
+      "AUX",
+      "aux",
+      11,
+      0
+     ],
+     [
+      "leave",
+      "VERB",
+      "ROOT",
+      11,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1334,6 +3096,103 @@
     "parse": [
      false,
      "ends with the ADP 'before'"
+    ],
+    "tree": [
+     [
+      "If",
+      "SCONJ",
+      "mark",
+      2,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "want",
+      "VERB",
+      "advcl",
+      11,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      4,
+      0
+     ],
+     [
+      "catch",
+      "VERB",
+      "xcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "early",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "train",
+      "NOUN",
+      "dobj",
+      4,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      11,
+      1
+     ],
+     [
+      "you",
+      "PRON",
+      "nsubj",
+      11,
+      0
+     ],
+     [
+      "should",
+      "AUX",
+      "aux",
+      11,
+      0
+     ],
+     [
+      "leave",
+      "VERB",
+      "ROOT",
+      11,
+      0
+     ],
+     [
+      "before",
+      "ADV",
+      "advmod",
+      11,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    }
   ],
@@ -1353,7 +3212,6 @@
      "text": "The",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 1,
      "stop": true,
@@ -1364,7 +3222,6 @@
      "text": "report",
      "lemma": "report",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "nsubjpass",
      "head": 9,
      "stop": false,
@@ -1375,7 +3232,6 @@
      "text": "that",
      "lemma": "that",
      "pos": "SCONJ",
-     "morph": "",
      "dep": "dobj",
      "head": 5,
      "stop": true,
@@ -1386,7 +3242,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 4,
      "stop": true,
@@ -1397,7 +3252,6 @@
      "text": "committee",
      "lemma": "committee",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "nsubj",
      "head": 5,
      "stop": false,
@@ -1408,7 +3262,6 @@
      "text": "published",
      "lemma": "publish",
      "pos": "VERB",
-     "morph": "Tense=Past|VerbForm=Fin",
      "dep": "acl",
      "head": 1,
      "stop": false,
@@ -1419,7 +3272,6 @@
      "text": "last",
      "lemma": "last",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 7,
      "stop": true,
@@ -1430,7 +3282,6 @@
      "text": "week",
      "lemma": "week",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "npadvmod",
      "head": 5,
      "stop": false,
@@ -1441,7 +3292,6 @@
      "text": "was",
      "lemma": "be",
      "pos": "AUX",
-     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin",
      "dep": "auxpass",
      "head": 9,
      "stop": true,
@@ -1452,7 +3302,6 @@
      "text": "criticised",
      "lemma": "criticise",
      "pos": "VERB",
-     "morph": "Aspect=Perf|Tense=Past|VerbForm=Part",
      "dep": "ROOT",
      "head": 9,
      "stop": false,
@@ -1463,7 +3312,6 @@
      "text": "by",
      "lemma": "by",
      "pos": "ADP",
-     "morph": "",
      "dep": "agent",
      "head": 9,
      "stop": true,
@@ -1474,7 +3322,6 @@
      "text": "several",
      "lemma": "several",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 12,
      "stop": true,
@@ -1485,7 +3332,6 @@
      "text": "researchers",
      "lemma": "researcher",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "pobj",
      "head": 10,
      "stop": false,
@@ -1496,32 +3342,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 9,
      "stop": false,
      "start": 87,
      "end": 88
-    }
-   ],
-   "chunks": [
-    {
-     "text": "The report",
-     "label": "NP",
-     "start": 0,
-     "end": 10
-    },
-    {
-     "text": "the committee",
-     "label": "NP",
-     "start": 16,
-     "end": 29
-    },
-    {
-     "text": "several researchers",
-     "label": "NP",
-     "start": 68,
-     "end": 87
     }
    ],
    "entities": [
@@ -1555,6 +3380,19 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "The",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1566,6 +3404,26 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1581,6 +3439,33 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "that",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1594,6 +3479,40 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "punct",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1605,6 +3524,47 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1620,6 +3580,54 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1631,6 +3639,61 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "advmod",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1646,6 +3709,68 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "week",
+      "NOUN",
+      "npadvmod",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1659,6 +3784,75 @@
     "parse": [
      false,
      "ends with the AUX 'was'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubj",
+      8,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "week",
+      "NOUN",
+      "npadvmod",
+      5,
+      0
+     ],
+     [
+      "was",
+      "AUX",
+      "ROOT",
+      8,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -1670,6 +3864,82 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubjpass",
+      9,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "week",
+      "NOUN",
+      "npadvmod",
+      5,
+      0
+     ],
+     [
+      "was",
+      "AUX",
+      "auxpass",
+      9,
+      0
+     ],
+     [
+      "criticised",
+      "VERB",
+      "ROOT",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1685,6 +3955,89 @@
     "parse": [
      false,
      "ends with the ADP 'by'"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubjpass",
+      9,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "week",
+      "NOUN",
+      "npadvmod",
+      5,
+      0
+     ],
+     [
+      "was",
+      "AUX",
+      "auxpass",
+      9,
+      0
+     ],
+     [
+      "criticised",
+      "VERB",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "agent",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'by' has no object yet"
     ]
    },
    {
@@ -1698,15 +4051,105 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "The",
+      "DET",
+      "det",
+      1,
+      0
+     ],
+     [
+      "report",
+      "NOUN",
+      "nsubjpass",
+      9,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "committee",
+      "NOUN",
+      "nsubj",
+      5,
+      0
+     ],
+     [
+      "published",
+      "VERB",
+      "acl",
+      1,
+      0
+     ],
+     [
+      "last",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "week",
+      "NOUN",
+      "npadvmod",
+      5,
+      0
+     ],
+     [
+      "was",
+      "AUX",
+      "auxpass",
+      9,
+      0
+     ],
+     [
+      "criticised",
+      "VERB",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "agent",
+      9,
+      0
+     ],
+     [
+      "several",
+      "ADJ",
+      "pobj",
+      10,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    }
   ],
   "source": "written for this site"
  },
  {
-  "id": "seconds",
+  "id": "library",
   "lang": "en",
-  "text": "She told us that the translated captions appear within two seconds.",
+  "text": "She told us that the new library will open within two weeks.",
   "note": "A clause that is the object of \"told\".",
   "backend": "spacy",
   "analysis": {
@@ -1717,7 +4160,6 @@
      "text": "She",
      "lemma": "she",
      "pos": "PRON",
-     "morph": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
      "dep": "nsubj",
      "head": 1,
      "stop": true,
@@ -1728,7 +4170,6 @@
      "text": "told",
      "lemma": "tell",
      "pos": "VERB",
-     "morph": "Tense=Past|VerbForm=Fin",
      "dep": "ROOT",
      "head": 1,
      "stop": false,
@@ -1739,7 +4180,6 @@
      "text": "us",
      "lemma": "we",
      "pos": "PRON",
-     "morph": "Case=Acc|Number=Plur|Person=1|PronType=Prs",
      "dep": "dobj",
      "head": 1,
      "stop": true,
@@ -1750,9 +4190,8 @@
      "text": "that",
      "lemma": "that",
      "pos": "SCONJ",
-     "morph": "",
      "dep": "mark",
-     "head": 7,
+     "head": 8,
      "stop": true,
      "start": 12,
      "end": 16
@@ -1761,7 +4200,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 6,
      "stop": true,
@@ -1769,115 +4207,92 @@
      "end": 20
     },
     {
-     "text": "translated",
-     "lemma": "translate",
-     "pos": "VERB",
-     "morph": "Aspect=Perf|Tense=Past|VerbForm=Part",
+     "text": "new",
+     "lemma": "new",
+     "pos": "ADJ",
      "dep": "amod",
      "head": 6,
      "stop": false,
      "start": 21,
-     "end": 31
+     "end": 24
     },
     {
-     "text": "captions",
-     "lemma": "caption",
+     "text": "library",
+     "lemma": "library",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "nsubj",
-     "head": 7,
+     "head": 8,
      "stop": false,
-     "start": 32,
-     "end": 40
+     "start": 25,
+     "end": 32
     },
     {
-     "text": "appear",
-     "lemma": "appear",
+     "text": "will",
+     "lemma": "will",
+     "pos": "AUX",
+     "dep": "aux",
+     "head": 8,
+     "stop": true,
+     "start": 33,
+     "end": 37
+    },
+    {
+     "text": "open",
+     "lemma": "open",
      "pos": "VERB",
-     "morph": "Tense=Pres|VerbForm=Fin",
      "dep": "ccomp",
      "head": 1,
      "stop": false,
-     "start": 41,
-     "end": 47
+     "start": 38,
+     "end": 42
     },
     {
      "text": "within",
      "lemma": "within",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
-     "head": 7,
+     "head": 8,
      "stop": true,
-     "start": 48,
-     "end": 54
+     "start": 43,
+     "end": 49
     },
     {
      "text": "two",
      "lemma": "two",
      "pos": "NUM",
-     "morph": "NumType=Card",
      "dep": "nummod",
-     "head": 10,
+     "head": 11,
      "stop": true,
-     "start": 55,
-     "end": 58
+     "start": 50,
+     "end": 53
     },
     {
-     "text": "seconds",
-     "lemma": "second",
+     "text": "weeks",
+     "lemma": "week",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "pobj",
-     "head": 8,
+     "head": 9,
      "stop": false,
-     "start": 59,
-     "end": 66
+     "start": 54,
+     "end": 59
     },
     {
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 1,
      "stop": false,
-     "start": 66,
-     "end": 67
-    }
-   ],
-   "chunks": [
-    {
-     "text": "She",
-     "label": "NP",
-     "start": 0,
-     "end": 3
-    },
-    {
-     "text": "us",
-     "label": "NP",
-     "start": 9,
-     "end": 11
-    },
-    {
-     "text": "the translated captions",
-     "label": "NP",
-     "start": 17,
-     "end": 40
-    },
-    {
-     "text": "two seconds",
-     "label": "NP",
-     "start": 55,
-     "end": 66
+     "start": 59,
+     "end": 60
     }
    ],
    "entities": [
     {
-     "text": "two seconds",
-     "label": "TIME",
-     "start": 55,
-     "end": 66
+     "text": "two weeks",
+     "label": "DATE",
+     "start": 50,
+     "end": 59
     }
    ],
    "complete": true,
@@ -1885,21 +4300,34 @@
   },
   "keywords": [
    "tell",
-   "translate",
-   "caption",
-   "appear",
-   "second"
+   "new",
+   "library",
+   "open",
+   "week"
   ],
   "cuts": [
    {
     "after": 1,
     "first": "She",
-    "rest": "told us that the translated captions appear within two seconds.",
+    "rest": "told us that the new library will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1907,12 +4335,32 @@
    {
     "after": 2,
     "first": "She told",
-    "rest": "us that the translated captions appear within two seconds.",
+    "rest": "us that the new library will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1920,12 +4368,39 @@
    {
     "after": 3,
     "first": "She told us",
-    "rest": "that the translated captions appear within two seconds.",
+    "rest": "that the new library will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1933,12 +4408,46 @@
    {
     "after": 4,
     "first": "She told us that",
-    "rest": "the translated captions appear within two seconds.",
+    "rest": "the new library will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -1946,7 +4455,7 @@
    {
     "after": 5,
     "first": "She told us that the",
-    "rest": "translated captions appear within two seconds.",
+    "rest": "new library will open within two weeks.",
     "lists": [
      false,
      "ends with the DET 'the'"
@@ -1954,38 +4463,257 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
     "after": 6,
-    "first": "She told us that the translated",
-    "rest": "captions appear within two seconds.",
+    "first": "She told us that the new",
+    "rest": "library will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      5,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "ccomp",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
    },
    {
     "after": 7,
-    "first": "She told us that the translated captions",
-    "rest": "appear within two seconds.",
+    "first": "She told us that the new library",
+    "rest": "will open within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      6,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "library",
+      "NOUN",
+      "ccomp",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
    },
    {
     "after": 8,
-    "first": "She told us that the translated captions appear",
-    "rest": "within two seconds.",
+    "first": "She told us that the new library will",
+    "rest": "open within two weeks.",
+    "lists": [
+     false,
+     "ends with the AUX 'will'"
+    ],
+    "parse": [
+     false,
+     "ends with the AUX 'will'"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      7,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "library",
+      "NOUN",
+      "nsubj",
+      7,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "ccomp",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
+    ]
+   },
+   {
+    "after": 9,
+    "first": "She told us that the new library will open",
+    "rest": "within two weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
@@ -1993,12 +4721,81 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      8,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "library",
+      "NOUN",
+      "nsubj",
+      8,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      8,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ccomp",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
-    "after": 9,
-    "first": "She told us that the translated captions appear within",
-    "rest": "two seconds.",
+    "after": 10,
+    "first": "She told us that the new library will open within",
+    "rest": "two weeks.",
     "lists": [
      false,
      "ends with the ADP 'within'"
@@ -2006,17 +4803,176 @@
     "parse": [
      false,
      "ends with the ADP 'within'"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      8,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "library",
+      "NOUN",
+      "nsubj",
+      8,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      8,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ccomp",
+      1,
+      0
+     ],
+     [
+      "within",
+      "ADP",
+      "prep",
+      8,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'within' has no object yet"
     ]
    },
    {
-    "after": 10,
-    "first": "She told us that the translated captions appear within two",
-    "rest": "seconds.",
+    "after": 11,
+    "first": "She told us that the new library will open within two",
+    "rest": "weeks.",
     "lists": [
      true,
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "She",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "told",
+      "VERB",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "us",
+      "PRON",
+      "dobj",
+      1,
+      0
+     ],
+     [
+      "that",
+      "SCONJ",
+      "mark",
+      8,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "new",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "library",
+      "NOUN",
+      "nsubj",
+      8,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      8,
+      0
+     ],
+     [
+      "open",
+      "VERB",
+      "ccomp",
+      1,
+      0
+     ],
+     [
+      "within",
+      "ADP",
+      "prep",
+      8,
+      0
+     ],
+     [
+      "two",
+      "NUM",
+      "pobj",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2028,7 +4984,7 @@
   "id": "thanks",
   "lang": "en",
   "text": "Thank you all for coming to the University of Information Technology today.",
-  "note": "A long organisation name is one entity, and a noun phrase.",
+  "note": "A long organisation name is found as one entity.",
   "backend": "spacy",
   "analysis": {
    "lang": "en",
@@ -2038,7 +4994,6 @@
      "text": "Thank",
      "lemma": "thank",
      "pos": "VERB",
-     "morph": "Tense=Pres|VerbForm=Fin",
      "dep": "ROOT",
      "head": 0,
      "stop": false,
@@ -2049,7 +5004,6 @@
      "text": "you",
      "lemma": "you",
      "pos": "PRON",
-     "morph": "Case=Acc|Person=2|PronType=Prs",
      "dep": "dobj",
      "head": 0,
      "stop": true,
@@ -2060,7 +5014,6 @@
      "text": "all",
      "lemma": "all",
      "pos": "PRON",
-     "morph": "",
      "dep": "appos",
      "head": 1,
      "stop": true,
@@ -2071,7 +5024,6 @@
      "text": "for",
      "lemma": "for",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 0,
      "stop": true,
@@ -2082,7 +5034,6 @@
      "text": "coming",
      "lemma": "come",
      "pos": "VERB",
-     "morph": "Aspect=Prog|Tense=Pres|VerbForm=Part",
      "dep": "pcomp",
      "head": 3,
      "stop": false,
@@ -2093,7 +5044,6 @@
      "text": "to",
      "lemma": "to",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 4,
      "stop": true,
@@ -2104,7 +5054,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 10,
      "stop": true,
@@ -2115,7 +5064,6 @@
      "text": "University",
      "lemma": "University",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "nmod",
      "head": 10,
      "stop": false,
@@ -2126,7 +5074,6 @@
      "text": "of",
      "lemma": "of",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 7,
      "stop": true,
@@ -2137,7 +5084,6 @@
      "text": "Information",
      "lemma": "Information",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 8,
      "stop": false,
@@ -2148,7 +5094,6 @@
      "text": "Technology",
      "lemma": "Technology",
      "pos": "PROPN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 5,
      "stop": false,
@@ -2159,7 +5104,6 @@
      "text": "today",
      "lemma": "today",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "npadvmod",
      "head": 4,
      "stop": false,
@@ -2170,32 +5114,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 0,
      "stop": false,
      "start": 74,
      "end": 75
-    }
-   ],
-   "chunks": [
-    {
-     "text": "you",
-     "label": "NP",
-     "start": 6,
-     "end": 9
-    },
-    {
-     "text": "all",
-     "label": "NP",
-     "start": 10,
-     "end": 13
-    },
-    {
-     "text": "Information",
-     "label": "NP",
-     "start": 46,
-     "end": 57
     }
    ],
    "entities": [
@@ -2235,6 +5158,19 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "NOUN",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2246,6 +5182,26 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2261,6 +5217,33 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2274,6 +5257,40 @@
     "parse": [
      false,
      "ends with the ADP 'for'"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'for' has no object yet"
     ]
    },
    {
@@ -2285,6 +5302,47 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2300,6 +5358,54 @@
     "parse": [
      false,
      "ends with the ADP 'to'"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'to' has no object yet"
     ]
    },
    {
@@ -2313,6 +5419,61 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "pobj",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2324,6 +5485,68 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "University",
+      "NOUN",
+      "pobj",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2339,6 +5562,75 @@
     "parse": [
      false,
      "ends with the ADP 'of'"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "University",
+      "PROPN",
+      "pobj",
+      5,
+      0
+     ],
+     [
+      "of",
+      "ADP",
+      "prep",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'of' has no object yet"
     ]
    },
    {
@@ -2352,6 +5644,82 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "University",
+      "PROPN",
+      "pobj",
+      5,
+      0
+     ],
+     [
+      "of",
+      "ADP",
+      "prep",
+      7,
+      0
+     ],
+     [
+      "Information",
+      "PROPN",
+      "pobj",
+      8,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2363,6 +5731,89 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "Thank",
+      "VERB",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      "you",
+      "PRON",
+      "dobj",
+      0,
+      0
+     ],
+     [
+      "all",
+      "PRON",
+      "appos",
+      1,
+      0
+     ],
+     [
+      "for",
+      "ADP",
+      "prep",
+      0,
+      0
+     ],
+     [
+      "coming",
+      "VERB",
+      "pcomp",
+      3,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "prep",
+      4,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      10,
+      0
+     ],
+     [
+      "University",
+      "PROPN",
+      "nmod",
+      10,
+      0
+     ],
+     [
+      "of",
+      "ADP",
+      "prep",
+      7,
+      0
+     ],
+     [
+      "Information",
+      "PROPN",
+      "pobj",
+      8,
+      0
+     ],
+     [
+      "Technology",
+      "PROPN",
+      "pobj",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2384,7 +5835,6 @@
      "text": "We",
      "lemma": "we",
      "pos": "PRON",
-     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs",
      "dep": "nsubj",
      "head": 2,
      "stop": true,
@@ -2395,7 +5845,6 @@
      "text": "will",
      "lemma": "will",
      "pos": "AUX",
-     "morph": "VerbForm=Fin",
      "dep": "aux",
      "head": 2,
      "stop": true,
@@ -2406,7 +5855,6 @@
      "text": "meet",
      "lemma": "meet",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ROOT",
      "head": 2,
      "stop": false,
@@ -2417,7 +5865,6 @@
      "text": "at",
      "lemma": "at",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 2,
      "stop": true,
@@ -2428,7 +5875,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 6,
      "stop": true,
@@ -2439,7 +5885,6 @@
      "text": "old",
      "lemma": "old",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 6,
      "stop": false,
@@ -2450,7 +5895,6 @@
      "text": "station",
      "lemma": "station",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 3,
      "stop": false,
@@ -2461,7 +5905,6 @@
      "text": "near",
      "lemma": "near",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 6,
      "stop": true,
@@ -2472,7 +5915,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 9,
      "stop": true,
@@ -2483,7 +5925,6 @@
      "text": "market",
      "lemma": "market",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 7,
      "stop": false,
@@ -2494,7 +5935,6 @@
      "text": "tomorrow",
      "lemma": "tomorrow",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "compound",
      "head": 11,
      "stop": false,
@@ -2505,7 +5945,6 @@
      "text": "morning",
      "lemma": "morning",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "npadvmod",
      "head": 2,
      "stop": false,
@@ -2516,32 +5955,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 2,
      "stop": false,
      "start": 64,
      "end": 65
-    }
-   ],
-   "chunks": [
-    {
-     "text": "We",
-     "label": "NP",
-     "start": 0,
-     "end": 2
-    },
-    {
-     "text": "the old station",
-     "label": "NP",
-     "start": 16,
-     "end": 31
-    },
-    {
-     "text": "the market",
-     "label": "NP",
-     "start": 37,
-     "end": 47
     }
    ],
    "entities": [
@@ -2575,6 +5993,19 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2588,6 +6019,26 @@
     "parse": [
      false,
      "ends with the AUX 'will'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2599,6 +6050,33 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2614,6 +6092,40 @@
     "parse": [
      false,
      "ends with the ADP 'at'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'at' has no object yet"
     ]
    },
    {
@@ -2627,6 +6139,47 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "pobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2638,6 +6191,54 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "pobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2653,6 +6254,61 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "station",
+      "NOUN",
+      "pobj",
+      3,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2666,6 +6322,68 @@
     "parse": [
      false,
      "ends with the ADP 'near'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "station",
+      "NOUN",
+      "pobj",
+      3,
+      0
+     ],
+     [
+      "near",
+      "ADP",
+      "prep",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'near' has no object yet"
     ]
    },
    {
@@ -2679,6 +6397,75 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "station",
+      "NOUN",
+      "pobj",
+      3,
+      0
+     ],
+     [
+      "near",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "pobj",
+      7,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2692,6 +6479,82 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "station",
+      "NOUN",
+      "pobj",
+      3,
+      0
+     ],
+     [
+      "near",
+      "ADP",
+      "prep",
+      6,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      9,
+      0
+     ],
+     [
+      "market",
+      "NOUN",
+      "pobj",
+      7,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -2703,6 +6566,89 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "We",
+      "PRON",
+      "nsubj",
+      2,
+      0
+     ],
+     [
+      "will",
+      "AUX",
+      "aux",
+      2,
+      0
+     ],
+     [
+      "meet",
+      "VERB",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "at",
+      "ADP",
+      "prep",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "old",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "station",
+      "NOUN",
+      "pobj",
+      3,
+      0
+     ],
+     [
+      "near",
+      "ADP",
+      "prep",
+      6,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      9,
+      0
+     ],
+     [
+      "market",
+      "NOUN",
+      "pobj",
+      7,
+      0
+     ],
+     [
+      "tomorrow",
+      "NOUN",
+      "npadvmod",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -2724,7 +6670,6 @@
      "text": "However",
      "lemma": "however",
      "pos": "ADV",
-     "morph": "",
      "dep": "advmod",
      "head": 14,
      "stop": true,
@@ -2735,7 +6680,6 @@
      "text": ",",
      "lemma": ",",
      "pos": "PUNCT",
-     "morph": "PunctType=Comm",
      "dep": "punct",
      "head": 14,
      "stop": false,
@@ -2746,7 +6690,6 @@
      "text": "due",
      "lemma": "due",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 14,
      "stop": true,
@@ -2757,7 +6700,6 @@
      "text": "to",
      "lemma": "to",
      "pos": "ADP",
-     "morph": "",
      "dep": "pcomp",
      "head": 2,
      "stop": true,
@@ -2768,7 +6710,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 7,
      "stop": true,
@@ -2779,7 +6720,6 @@
      "text": "slow",
      "lemma": "slow",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 7,
      "stop": false,
@@ -2790,7 +6730,6 @@
      "text": "communication",
      "lemma": "communication",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "compound",
      "head": 7,
      "stop": false,
@@ -2801,7 +6740,6 @@
      "text": "channels",
      "lemma": "channel",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "pobj",
      "head": 2,
      "stop": false,
@@ -2812,7 +6750,6 @@
      "text": ",",
      "lemma": ",",
      "pos": "PUNCT",
-     "morph": "PunctType=Comm",
      "dep": "punct",
      "head": 14,
      "stop": false,
@@ -2823,7 +6760,6 @@
      "text": "styles",
      "lemma": "style",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "nsubj",
      "head": 14,
      "stop": false,
@@ -2834,7 +6770,6 @@
      "text": "in",
      "lemma": "in",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 9,
      "stop": true,
@@ -2845,7 +6780,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 12,
      "stop": true,
@@ -2856,7 +6790,6 @@
      "text": "west",
      "lemma": "west",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "pobj",
      "head": 10,
      "stop": false,
@@ -2867,7 +6800,6 @@
      "text": "could",
      "lemma": "could",
      "pos": "AUX",
-     "morph": "VerbForm=Fin",
      "dep": "aux",
      "head": 14,
      "stop": true,
@@ -2878,7 +6810,6 @@
      "text": "lag",
      "lemma": "lag",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "ROOT",
      "head": 14,
      "stop": false,
@@ -2889,7 +6820,6 @@
      "text": "behind",
      "lemma": "behind",
      "pos": "ADV",
-     "morph": "",
      "dep": "advmod",
      "head": 14,
      "stop": true,
@@ -2900,7 +6830,6 @@
      "text": "by",
      "lemma": "by",
      "pos": "ADP",
-     "morph": "",
      "dep": "prep",
      "head": 14,
      "stop": true,
@@ -2911,7 +6840,6 @@
      "text": "25",
      "lemma": "25",
      "pos": "NUM",
-     "morph": "NumType=Card",
      "dep": "quantmod",
      "head": 19,
      "stop": false,
@@ -2922,7 +6850,6 @@
      "text": "to",
      "lemma": "to",
      "pos": "PART",
-     "morph": "",
      "dep": "quantmod",
      "head": 19,
      "stop": true,
@@ -2933,7 +6860,6 @@
      "text": "30",
      "lemma": "30",
      "pos": "NUM",
-     "morph": "NumType=Card",
      "dep": "nummod",
      "head": 20,
      "stop": false,
@@ -2944,7 +6870,6 @@
      "text": "years",
      "lemma": "year",
      "pos": "NOUN",
-     "morph": "Number=Plur",
      "dep": "pobj",
      "head": 16,
      "stop": false,
@@ -2955,38 +6880,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 14,
      "stop": false,
      "start": 102,
      "end": 103
-    }
-   ],
-   "chunks": [
-    {
-     "text": "the slow communication channels",
-     "label": "NP",
-     "start": 16,
-     "end": 47
-    },
-    {
-     "text": "styles",
-     "label": "NP",
-     "start": 49,
-     "end": 55
-    },
-    {
-     "text": "the west",
-     "label": "NP",
-     "start": 59,
-     "end": 67
-    },
-    {
-     "text": "25 to 30 years",
-     "label": "NP",
-     "start": 88,
-     "end": 102
     }
    ],
    "entities": [
@@ -3021,6 +6919,26 @@
     "parse": [
      false,
      "ends with the ADV 'however'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "ROOT",
+      0,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      0,
+      1
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3032,6 +6950,33 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADJ",
+      "ROOT",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3047,6 +6992,40 @@
     "parse": [
      false,
      "ends with the ADP 'to'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3060,6 +7039,47 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "pobj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3071,6 +7091,54 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "pobj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3086,6 +7154,61 @@
     "parse": [
      false,
      "no verb yet"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      6,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      6,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "no verb yet"
     ]
    },
    {
@@ -3097,6 +7220,75 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     false,
+     "no verb yet"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "ROOT",
+      2,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      2,
+      1
+     ]
+    ],
+    "parseOnly": [
      false,
      "no verb yet"
     ]
@@ -3112,6 +7304,82 @@
     "parse": [
      false,
      "no verb yet"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "ROOT",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "no verb yet"
     ]
    },
    {
@@ -3125,6 +7393,89 @@
     "parse": [
      false,
      "ends with the ADP 'in'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'in' has no object yet"
     ]
    },
    {
@@ -3138,6 +7489,96 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "pobj",
+      10,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "no verb yet"
     ]
    },
    {
@@ -3149,6 +7590,103 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     false,
+     "no verb yet"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      9,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      9,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "ROOT",
+      9,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ]
+    ],
+    "parseOnly": [
      false,
      "no verb yet"
     ]
@@ -3164,6 +7702,110 @@
     "parse": [
      false,
      "ends with the AUX 'could'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      13,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      13,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      13,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      13,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "prep",
+      8,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "ROOT",
+      13,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3175,6 +7817,117 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3190,6 +7943,124 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ],
+     [
+      "behind",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3203,6 +8074,131 @@
     "parse": [
      false,
      "ends with the ADP 'by'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ],
+     [
+      "behind",
+      "ADV",
+      "prt",
+      14,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "prep",
+      14,
+      0
+     ]
+    ],
+    "parseOnly": [
+     false,
+     "the preposition 'by' has no object yet"
     ]
    },
    {
@@ -3214,6 +8210,138 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ],
+     [
+      "behind",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "25",
+      "NUM",
+      "pobj",
+      16,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3229,6 +8357,145 @@
     "parse": [
      false,
      "ends with the ADP 'to'"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ],
+     [
+      "behind",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "25",
+      "NUM",
+      "pobj",
+      16,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "prep",
+      14,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3240,6 +8507,152 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "However",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "due",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "to",
+      "ADP",
+      "pcomp",
+      2,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      7,
+      0
+     ],
+     [
+      "slow",
+      "ADJ",
+      "amod",
+      7,
+      0
+     ],
+     [
+      "communication",
+      "NOUN",
+      "compound",
+      7,
+      0
+     ],
+     [
+      "channels",
+      "NOUN",
+      "pobj",
+      2,
+      0
+     ],
+     [
+      ",",
+      "PUNCT",
+      "punct",
+      14,
+      1
+     ],
+     [
+      "styles",
+      "NOUN",
+      "nsubj",
+      14,
+      0
+     ],
+     [
+      "in",
+      "ADP",
+      "prep",
+      9,
+      0
+     ],
+     [
+      "the",
+      "DET",
+      "det",
+      12,
+      0
+     ],
+     [
+      "west",
+      "NOUN",
+      "pobj",
+      10,
+      0
+     ],
+     [
+      "could",
+      "AUX",
+      "aux",
+      14,
+      0
+     ],
+     [
+      "lag",
+      "VERB",
+      "ROOT",
+      14,
+      0
+     ],
+     [
+      "behind",
+      "ADV",
+      "advmod",
+      14,
+      0
+     ],
+     [
+      "by",
+      "ADP",
+      "prep",
+      14,
+      0
+     ],
+     [
+      "25",
+      "NUM",
+      "quantmod",
+      19,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "quantmod",
+      19,
+      0
+     ],
+     [
+      "30",
+      "NUM",
+      "pobj",
+      16,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3261,7 +8674,6 @@
      "text": "This",
      "lemma": "this",
      "pos": "PRON",
-     "morph": "Number=Sing|PronType=Dem",
      "dep": "nsubj",
      "head": 1,
      "stop": true,
@@ -3272,7 +8684,6 @@
      "text": "is",
      "lemma": "be",
      "pos": "AUX",
-     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin",
      "dep": "ROOT",
      "head": 1,
      "stop": true,
@@ -3283,7 +8694,6 @@
      "text": "not",
      "lemma": "not",
      "pos": "PART",
-     "morph": "Polarity=Neg",
      "dep": "neg",
      "head": 1,
      "stop": true,
@@ -3294,7 +8704,6 @@
      "text": "a",
      "lemma": "a",
      "pos": "DET",
-     "morph": "Definite=Ind|PronType=Art",
      "dep": "det",
      "head": 5,
      "stop": true,
@@ -3305,7 +8714,6 @@
      "text": "good",
      "lemma": "good",
      "pos": "ADJ",
-     "morph": "Degree=Pos",
      "dep": "amod",
      "head": 5,
      "stop": false,
@@ -3316,7 +8724,6 @@
      "text": "time",
      "lemma": "time",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "attr",
      "head": 1,
      "stop": false,
@@ -3327,7 +8734,6 @@
      "text": "to",
      "lemma": "to",
      "pos": "PART",
-     "morph": "",
      "dep": "aux",
      "head": 7,
      "stop": true,
@@ -3338,7 +8744,6 @@
      "text": "change",
      "lemma": "change",
      "pos": "VERB",
-     "morph": "VerbForm=Inf",
      "dep": "relcl",
      "head": 5,
      "stop": false,
@@ -3349,7 +8754,6 @@
      "text": "the",
      "lemma": "the",
      "pos": "DET",
-     "morph": "Definite=Def|PronType=Art",
      "dep": "det",
      "head": 9,
      "stop": true,
@@ -3360,7 +8764,6 @@
      "text": "glossary",
      "lemma": "glossary",
      "pos": "NOUN",
-     "morph": "Number=Sing",
      "dep": "dobj",
      "head": 7,
      "stop": false,
@@ -3371,32 +8774,11 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "PunctType=Peri",
      "dep": "punct",
      "head": 1,
      "stop": false,
      "start": 46,
      "end": 47
-    }
-   ],
-   "chunks": [
-    {
-     "text": "This",
-     "label": "NP",
-     "start": 0,
-     "end": 4
-    },
-    {
-     "text": "a good time",
-     "label": "NP",
-     "start": 12,
-     "end": 23
-    },
-    {
-     "text": "the glossary",
-     "label": "NP",
-     "start": 34,
-     "end": 46
     }
    ],
    "entities": [],
@@ -3421,6 +8803,19 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "ROOT",
+      0,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3434,6 +8829,26 @@
     "parse": [
      false,
      "ends with the AUX 'is'"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3445,6 +8860,33 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3460,6 +8902,40 @@
     "parse": [
      false,
      "ends with the DET 'a'"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "PRON",
+      "attr",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3471,6 +8947,47 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "DET",
+      "det",
+      4,
+      0
+     ],
+     [
+      "good",
+      "ADJ",
+      "attr",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3486,6 +9003,54 @@
     "parse": [
      true,
      "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "good",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "time",
+      "NOUN",
+      "attr",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3499,6 +9064,61 @@
     "parse": [
      false,
      "ends with the ADP 'to'"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "good",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "time",
+      "NOUN",
+      "attr",
+      1,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "prep",
+      1,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    },
    {
@@ -3510,6 +9130,68 @@
      "no sign of an unfinished clause"
     ],
     "parse": [
+     true,
+     "the parse shows a finished clause"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "good",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "time",
+      "NOUN",
+      "attr",
+      1,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      7,
+      0
+     ],
+     [
+      "change",
+      "VERB",
+      "relcl",
+      5,
+      0
+     ]
+    ],
+    "parseOnly": [
      true,
      "the parse shows a finished clause"
     ]
@@ -3525,6 +9207,75 @@
     "parse": [
      false,
      "ends with the DET 'the'"
+    ],
+    "tree": [
+     [
+      "This",
+      "PRON",
+      "nsubj",
+      1,
+      0
+     ],
+     [
+      "is",
+      "AUX",
+      "ROOT",
+      1,
+      0
+     ],
+     [
+      "not",
+      "PART",
+      "neg",
+      1,
+      0
+     ],
+     [
+      "a",
+      "DET",
+      "det",
+      5,
+      0
+     ],
+     [
+      "good",
+      "ADJ",
+      "amod",
+      5,
+      0
+     ],
+     [
+      "time",
+      "NOUN",
+      "attr",
+      1,
+      0
+     ],
+     [
+      "to",
+      "PART",
+      "aux",
+      7,
+      0
+     ],
+     [
+      "change",
+      "VERB",
+      "relcl",
+      5,
+      0
+     ],
+     [
+      "the",
+      "PRON",
+      "dobj",
+      7,
+      0
+     ]
+    ],
+    "parseOnly": [
+     true,
+     "the parse shows a finished clause"
     ]
    }
   ],
@@ -3544,7 +9295,6 @@
      "text": "Rapat",
      "lemma": "rapat",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3555,7 +9305,6 @@
      "text": "akan",
      "lemma": "akan",
      "pos": "AUX",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3566,7 +9315,6 @@
      "text": "dimulai",
      "lemma": "dimulai",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3577,7 +9325,6 @@
      "text": "di",
      "lemma": "di",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3588,7 +9335,6 @@
      "text": "aula",
      "lemma": "aula",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3599,7 +9345,6 @@
      "text": "utama",
      "lemma": "utama",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3610,7 +9355,6 @@
      "text": "pada",
      "lemma": "pada",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3621,7 +9365,6 @@
      "text": "pukul",
      "lemma": "pukul",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3632,7 +9375,6 @@
      "text": "sembilan",
      "lemma": "sembilan",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3643,7 +9385,6 @@
      "text": "pagi",
      "lemma": "pagi",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3654,7 +9395,6 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3662,7 +9402,6 @@
      "end": 58
     }
    ],
-   "chunks": [],
    "entities": [],
    "complete": true,
    "reason": "ends with sentence-final punctuation"
@@ -3809,7 +9548,6 @@
      "text": "Mesyuarat",
      "lemma": "mesyuarat",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3820,7 +9558,6 @@
      "text": "akan",
      "lemma": "akan",
      "pos": "AUX",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3831,7 +9568,6 @@
      "text": "diadakan",
      "lemma": "diadakan",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3842,7 +9578,6 @@
      "text": "di",
      "lemma": "di",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3853,7 +9588,6 @@
      "text": "dewan",
      "lemma": "dewan",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3864,7 +9598,6 @@
      "text": "utama",
      "lemma": "utama",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3875,7 +9608,6 @@
      "text": "kerana",
      "lemma": "kerana",
      "pos": "SCONJ",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -3886,7 +9618,6 @@
      "text": "ramai",
      "lemma": "ramai",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3897,7 +9628,6 @@
      "text": "peserta",
      "lemma": "peserta",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3908,7 +9638,6 @@
      "text": "hadir",
      "lemma": "hadir",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3919,7 +9648,6 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -3927,7 +9655,6 @@
      "end": 66
     }
    ],
-   "chunks": [],
    "entities": [],
    "complete": true,
    "reason": "ends with sentence-final punctuation"
@@ -4076,7 +9803,6 @@
      "text": "Chúng",
      "lemma": "chúng",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4087,7 +9813,6 @@
      "text": "tôi",
      "lemma": "tôi",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4098,7 +9823,6 @@
      "text": "sẽ",
      "lemma": "sẽ",
      "pos": "AUX",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4109,7 +9833,6 @@
      "text": "gặp",
      "lemma": "gặp",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4120,7 +9843,6 @@
      "text": "nhau",
      "lemma": "nhau",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4131,7 +9853,6 @@
      "text": "tại",
      "lemma": "tại",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4142,7 +9863,6 @@
      "text": "nhà",
      "lemma": "nhà",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4153,7 +9873,6 @@
      "text": "ga",
      "lemma": "ga",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4164,7 +9883,6 @@
      "text": "gần",
      "lemma": "gần",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4175,7 +9893,6 @@
      "text": "chợ",
      "lemma": "chợ",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4186,7 +9903,6 @@
      "text": "cũ",
      "lemma": "cũ",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4197,7 +9913,6 @@
      "text": "vào",
      "lemma": "vào",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4208,7 +9923,6 @@
      "text": "sáng",
      "lemma": "sáng",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4219,7 +9933,6 @@
      "text": "mai",
      "lemma": "mai",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4230,7 +9943,6 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4238,7 +9950,6 @@
      "end": 57
     }
    ],
-   "chunks": [],
    "entities": [],
    "complete": true,
    "reason": "ends with sentence-final punctuation"
@@ -4434,7 +10145,6 @@
      "text": "Pupunta",
      "lemma": "pupunta",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4445,7 +10155,6 @@
      "text": "kami",
      "lemma": "kami",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4456,7 +10165,6 @@
      "text": "sa",
      "lemma": "sa",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4467,7 +10175,6 @@
      "text": "palengke",
      "lemma": "palengke",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4478,7 +10185,6 @@
      "text": "bukas",
      "lemma": "bukas",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4489,7 +10195,6 @@
      "text": "ng",
      "lemma": "ng",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4500,7 +10205,6 @@
      "text": "umaga",
      "lemma": "umaga",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4511,7 +10215,6 @@
      "text": "at",
      "lemma": "at",
      "pos": "CCONJ",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4522,7 +10225,6 @@
      "text": "bibili",
      "lemma": "bibili",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4533,7 +10235,6 @@
      "text": "ng",
      "lemma": "ng",
      "pos": "ADP",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": true,
@@ -4544,7 +10245,6 @@
      "text": "prutas",
      "lemma": "prutas",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4555,7 +10255,6 @@
      "text": ".",
      "lemma": ".",
      "pos": "PUNCT",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4563,7 +10262,6 @@
      "end": 60
     }
    ],
-   "chunks": [],
    "entities": [],
    "complete": true,
    "reason": "ends with sentence-final punctuation"
@@ -4724,7 +10422,6 @@
      "text": "สวัสดีครับ",
      "lemma": "สวัสดีครับ",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4735,7 +10432,6 @@
      "text": "ทุกคน",
      "lemma": "ทุกคน",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4746,7 +10442,6 @@
      "text": "ยินดีต้อนรับสู่การประชุมวันนี้",
      "lemma": "ยินดีต้อนรับสู่การประชุมวันนี้",
      "pos": "X",
-     "morph": "",
      "dep": "",
      "head": -1,
      "stop": false,
@@ -4754,7 +10449,6 @@
      "end": 47
     }
    ],
-   "chunks": [],
    "entities": [],
    "complete": true,
    "reason": "language without word spaces: never held"

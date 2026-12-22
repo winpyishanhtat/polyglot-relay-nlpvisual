@@ -44,8 +44,8 @@ export function plainReason(reason) {
   if (reason === "ends with sentence-final punctuation") return "A full stop, question mark or exclamation mark means the speaker finished.";
   if (reason === "a subordinate clause with no main clause yet") return "It began with “if”, “because”, “when”… but the main part has not come yet.";
   if (reason === "no verb yet") return "Six or more words and still no verb: the sentence cannot be complete.";
-  if (reason === "no sign of an unfinished clause" || reason === "the parse shows a finished clause") return "Nothing suggests the clause is unfinished, so it is sent on.";
-  if (reason === "language without word spaces: never held") return "This language is written without spaces between words, so the system cannot check it and never holds it.";
+  if (reason === "no sign of an unfinished clause" || reason === "the parse shows a finished clause") return "Nothing suggests the clause is unfinished, so it counts as finished.";
+  if (reason === "language without word spaces: never held") return "This language is written without spaces between words, so the system cannot check it and never judges it unfinished.";
   if (reason === "nothing to wait for" || reason === "no words") return "There is nothing to wait for.";
   return reason;
 }

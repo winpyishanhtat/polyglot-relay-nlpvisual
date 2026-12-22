@@ -58,19 +58,12 @@ test("every language in the lexicon has stop words, except the ones without word
 
 test("result numbers agree with each other", () => {
   assert.equal(results.split, "final", "only the untouched split is reported");
-  for (const [lang, t] of Object.entries(results.mt.targets)) {
-    const [mean, lo, hi] = t.difference.hold_parse_minus_split;
-    assert.ok(lo <= mean && mean <= hi, `${lang}: mean outside its interval`);
-    assert.ok(Math.abs(t.chrf.hold_parse - t.chrf.split - mean) < 0.02, `${lang}: difference does not match the scores`);
-    const [m2, l2, h2] = t.difference.hold_parse_minus_hold_rules;
-    assert.ok(l2 <= m2 && m2 <= h2, `${lang}`);
-    assert.ok(Math.abs(t.chrf.hold_parse - t.chrf.hold_rules - m2) < 0.02, `${lang}: parse-vs-rules difference`);
-    assert.ok(t.chrf.whole >= t.chrf.split - 0.5 || lang === "th", `${lang}: translating the whole sentence should not be worse than cutting it`);
-  }
   for (const [lang, row] of Object.entries(results.completeness)) {
     assert.ok(row.sentences > 50, lang);
     for (const d of Object.values(row.detectors)) assert.ok(d.falseAlarm >= 0 && d.falseAlarm <= 10 && d.flaggedCuts > d.falseAlarm, lang);
   }
+  const en = results.completeness.en.detectors;
+  assert.ok(en.lists_and_parse.flaggedCuts >= en.lists.flaggedCuts, "the parse only adds unfinished verdicts to the lists");
 });
 
 test("the page references only files that exist, and loads nothing from the network", () => {
@@ -100,13 +93,30 @@ test("no script writes markup with innerHTML or similar", () => {
   }
 });
 
-test("numbers written into the page text agree with the results file", () => {
+test("numbers in the summary and the limits are filled in from the results file, not typed into the page", () => {
   const html = text("../site/index.html");
-  const gains = Object.values(results.mt.targets).map((t) => t.difference.hold_parse_minus_split[0]);
-  const m = /Between \+(\d+\.\d) and \+(\d+\.\d) chrF/.exec(html);
-  assert.ok(m, "the limits section states the range of gains");
-  assert.equal(m[1], Math.min(...gains).toFixed(1));
-  assert.equal(m[2], Math.max(...gains).toFixed(1));
-  const quarter = Object.values(results.mt.targets).map((t) => t.heldCuts.sentences_worse_percent);
-  assert.ok(Math.min(...quarter) >= 20 && Math.max(...quarter) <= 40, "“a quarter to a third got worse” must still be true");
+  assert.match(html, /id="tl-result"><\/p>/);
+  assert.match(html, /id="limit-parse"><\/li>/);
+});
+
+test("only the methods the system uses are shown", () => {
+  const ids = [...text("../site/js/app.js").matchAll(/\{ id: "(\w+)", name: "/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ["tok", "pos", "dep", "lemma", "stop", "ner"]);
+  assert.match(text("../site/index.html"), /id="parse-root"/, "the dependency-parse section is on the page");
+  for (const ex of gallery) {
+    assert.ok(!("chunks" in ex.analysis), `${ex.id}: noun chunks are computed but nothing reads them`);
+    for (const t of ex.analysis.tokens) assert.ok(!("morph" in t), `${ex.id}: ${t.text}: grammatical features are not used`);
+  }
+});
+
+test("the site covers only the language analysis: no audio, timing or translation material is left", () => {
+  const files = ["../site/index.html", ...readdirSync(url("../site/js/")).map((f) => `../site/js/${f}`)];
+  for (const f of files) {
+    const t = text(f);
+    for (const word of ["chrF", "LibreTranslate", "Whisper", "simulat", "microphone", "transcrib", "translat"]) {
+      assert.ok(!t.includes(word), `${f} still mentions "${word}"`);
+    }
+  }
+  assert.ok(!("mt" in results), "translation scores are not part of the language analysis");
+  for (const ex of gallery) assert.ok(!/translat|caption|microphone/i.test(ex.text), `${ex.id}: an example sentence about the rest of the system`);
 });
